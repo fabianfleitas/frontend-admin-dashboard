@@ -1,3 +1,8 @@
+/**
+ * Drawer de detalle de una conversación institucional.
+ * "Ocultar" solo se ofrece si la conversación pertenece al usuario autenticado
+ * (`external_auth_id` coincide con el perfil); el backend rechaza ocultar ajenas.
+ */
 import { useState } from 'react'
 import { EyeOff, AlertTriangle } from 'lucide-react'
 import { Drawer } from '@/components/common/Drawer'
@@ -7,8 +12,9 @@ import { Skeleton } from '@/components/feedback/Skeleton'
 import { ErrorState } from '@/components/feedback/ErrorState'
 import { SectionTitle } from '@/components/common/SectionTitle'
 import { MetricsCard } from '@/features/chat/components/MetricsCard'
-import { useConversation } from '../hooks/useConversation'
+import { useAdminConversation } from '../hooks/useAdminConversation'
 import { useHideConversation } from '../hooks/useHideConversation'
+import { useAuthStore } from '@/stores/auth.store'
 import { MessageTimeline } from './MessageTimeline'
 import { ContextViewer } from './ContextViewer'
 import { formatDate } from '@/lib/utils'
@@ -22,7 +28,13 @@ interface ConversationDrawerProps {
 }
 
 export function ConversationDrawer({ conversationId, onClose }: ConversationDrawerProps) {
-  const { data, isLoading, isError, error, refetch } = useConversation(conversationId)
+  const { data, isLoading, isError, error, refetch } = useAdminConversation(conversationId)
+  const profile = useAuthStore((state) => state.profile)
+  // Solo el dueño de la conversación puede ocultarla desde el dashboard.
+  const canHide = Boolean(
+    data?.external_auth_id && data.external_auth_id === profile?.external_auth_id,
+  )
+  // 404 también cubre recursos de otra institución (aislamiento por institución).
   const isError404 = isError && isNotFound(error)
   const hide = useHideConversation()
   const [confirmHide, setConfirmHide] = useState(false)
@@ -54,7 +66,7 @@ export function ConversationDrawer({ conversationId, onClose }: ConversationDraw
       description={`ID: ${conversationId ?? '—'}`}
       size="lg"
       footer={
-        data ? (
+        data && canHide ? (
           <Button variant="danger" onClick={() => setConfirmHide(true)} disabled={hide.isPending}>
             <EyeOff size={14} aria-hidden />
             Ocultar conversación
@@ -92,8 +104,13 @@ export function ConversationDrawer({ conversationId, onClose }: ConversationDraw
                 {formatDate(lastAssistant?.fecha_envio ?? null)}
               </dd>
               <dt className="text-muted-foreground">Usuario (auth id)</dt>
-              <dd className="truncate font-medium text-muted-foreground">
-                {lastAssistant?.conversacion_id ? 'Disponible vía Audit' : '—'}
+              <dd
+                className="truncate font-mono text-xs text-muted-foreground"
+                title={data.external_auth_id}
+              >
+                {data.external_auth_id
+                  ? `${data.external_auth_id.slice(0, 8)}…`
+                  : '—'}
               </dd>
             </dl>
           </section>

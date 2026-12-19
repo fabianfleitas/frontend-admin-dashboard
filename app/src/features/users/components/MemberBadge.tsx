@@ -1,3 +1,4 @@
+// Badge del tipo de membresía institucional (`tipo_miembro`).
 import { cn } from '@/lib/utils'
 import type { MemberType } from '@/lib/roles'
 
@@ -12,6 +13,9 @@ const CONFIG: Record<MemberType, { label: string; cls: string }> = {
   ESTUDIANTE: { label: 'Estudiante', cls: 'bg-muted text-muted-foreground' },
 }
 
+/**
+ * Muestra la etiqueta de membresía; si no hay tipo activo indica "Sin membresía".
+ */
 export function MemberBadge({ type, className }: MemberBadgeProps) {
   if (!type) {
     return <span className="text-xs text-muted-foreground">Sin membresía</span>

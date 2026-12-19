@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { createPlan, updatePlan, deactivatePlan } from '../api/platform.service'
 import type { PlanIn } from '../types'
 
+/** Alta de plan; invalida `['platform', 'plans']`. */
 export function useCreatePlan() {
   const qc = useQueryClient()
   return useMutation({
@@ -10,6 +11,7 @@ export function useCreatePlan() {
   })
 }
 
+/** Edición de plan; invalida `['platform', 'plans']`. */
 export function useUpdatePlan() {
   const qc = useQueryClient()
   return useMutation({
@@ -18,6 +20,7 @@ export function useUpdatePlan() {
   })
 }
 
+/** Desactivación (soft-delete) de plan; invalida `['platform', 'plans']`. */
 export function useDeletePlan() {
   const qc = useQueryClient()
   return useMutation({

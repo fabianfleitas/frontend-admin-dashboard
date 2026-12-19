@@ -1,3 +1,4 @@
+/** Contrato del chat/playground: roles en mayúsculas (`USER | ASSISTANT`) y feedback 1–5. */
 export type MessageRole = 'USER' | 'ASSISTANT'
 
 export interface MessageOut {
@@ -47,6 +48,7 @@ export interface ChatRegenerateOut {
   assistant_message: MessageOut
 }
 
+/** Guard tipado para distinguir mensajes del asistente sin comparar strings sueltos. */
 export function isAssistantMessage(m: { rol_mensaje: MessageRole }): boolean {
   return m.rol_mensaje === 'ASSISTANT'
 }

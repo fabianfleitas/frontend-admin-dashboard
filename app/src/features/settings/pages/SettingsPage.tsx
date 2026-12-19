@@ -1,3 +1,8 @@
+/**
+ * Página de configuración: estado del sistema (GET /ready + métricas),
+ * agregados, parámetros institucionales (GET/PUT /api/admin/config)
+ * y ajustes de correo/notificaciones.
+ */
 import { useState } from 'react'
 import { useReady } from '@/features/dashboard/hooks/useReady'
 import { useMetrics } from '@/features/dashboard/hooks/useMetrics'
@@ -13,6 +18,7 @@ import { Button } from '@/components/common/Button'
 import { Check } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
 
+/** Contenedor de configuración; separa parámetros editables de solo lectura. */
 export function SettingsPage() {
   const readyQuery = useReady()
   const metricsQuery = useMetrics()
@@ -35,6 +41,7 @@ export function SettingsPage() {
     setEditValue(c.valor)
   }
 
+  // Envía solo la clave editada; el backend valida `editable_desde_dashboard`.
   function saveEdit(clave: string) {
     updateConfig.mutate(
       { clave, body: { clave, valor: editValue } },

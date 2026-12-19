@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+/** Esquema Zod del formulario de plan; los numéricos se capturan como texto y se normalizan en `toPlanIn`. */
 export const planSchema = z.object({
   codigo: z.string().trim().max(20).optional().or(z.literal('')),
   nombre: z.string().trim().min(1, 'El nombre es obligatorio').max(120),
@@ -15,6 +16,7 @@ export const planSchema = z.object({
 export type PlanFormValues = z.infer<typeof planSchema>
 export type PlanFormResolved = z.infer<typeof planSchema>
 
+/** Normaliza el formulario (texto) a `PlanIn`: cadenas vacías o no numéricas pasan a `null`. */
 export function toPlanIn(values: PlanFormResolved): {
   codigo: string | null
   nombre: string

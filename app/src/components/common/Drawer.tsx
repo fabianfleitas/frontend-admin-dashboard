@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
+// Panel lateral deslizante renderizado en un portal sobre `document.body`.
+
 interface DrawerProps {
   open: boolean
   onClose: () => void
@@ -18,7 +20,13 @@ const SIZES = {
   lg: 'max-w-xl',
 }
 
+/**
+ * Cajón lateral con cabecera, contenido desplazable y pie opcional.
+ * Cierra con Escape o pulsando el fondo; expone `role="dialog"` y
+ * `aria-modal` con título asociado.
+ */
 export function Drawer({ open, onClose, title, description, children, footer, size = 'md' }: DrawerProps) {
+  // Registra el atajo de teclado solo mientras el panel está abierto.
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {

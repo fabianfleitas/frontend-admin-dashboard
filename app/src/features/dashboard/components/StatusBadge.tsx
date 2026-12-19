@@ -1,3 +1,4 @@
+/** Badge de estado genérico con punto de color según tono semántico. */
 import { cn } from '@/lib/utils'
 
 type Tone = 'success' | 'warning' | 'danger' | 'neutral'
@@ -22,6 +23,7 @@ const DOT_CLASSES: Record<Tone, string> = {
   neutral: 'bg-muted-foreground',
 }
 
+/** Renderiza etiqueta y punto de color; se reutiliza en varios módulos. */
 export function StatusBadge({ label, tone = 'neutral', className }: StatusBadgeProps) {
   return (
     <span

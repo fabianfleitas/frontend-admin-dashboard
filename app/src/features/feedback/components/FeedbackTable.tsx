@@ -1,3 +1,4 @@
+// Tabla de feedback con valoración, enlaces a conversación y eliminación con confirmación.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ThumbsDown, ThumbsUp, MessagesSquare, ThumbsUp as EmptyThumbs, Trash2 } from 'lucide-react'
@@ -15,6 +16,7 @@ interface FeedbackTableProps {
   deletingId?: number | null
 }
 
+/** Badge de valoración: positiva desde 4/5, negativa en el resto. */
 function RatingBadge({ rating }: { rating: number }) {
   const positive = rating >= 4
   return (
@@ -30,6 +32,10 @@ function RatingBadge({ rating }: { rating: number }) {
   )
 }
 
+/**
+ * Tabla de feedback. `onDelete` habilita la columna de acciones; el borrado
+ * siempre pasa por un modal de confirmación antes de invocar el callback.
+ */
 export function FeedbackTable({ items, loading = false, onDelete, deletingId = null }: FeedbackTableProps) {
   const [confirm, setConfirm] = useState<AdminFeedbackOut | null>(null)
   if (loading) {

@@ -22,6 +22,8 @@ import { useAuthCapabilities } from '@/features/auth/hooks/useAuthCapabilities'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import type { RouteGuard } from '@/components/common/ProtectedRoute'
 
+// Barra lateral de navegación filtrada por las capacidades del usuario.
+
 interface NavItem {
   to: string
   label: string
@@ -45,6 +47,10 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/platform', label: 'Plataforma', icon: Globe, guard: 'platform' },
 ]
 
+/**
+ * Navegación principal colapsable; en modo colapsado muestra solo iconos y
+ * usa `title` como ayuda visual. Solo pinta los enlaces permitidos por `guard`.
+ */
 export function Sidebar() {
   const collapsed = useUiStore((s) => s.sidebarCollapsed)
   const toggle = useUiStore((s) => s.toggleSidebar)

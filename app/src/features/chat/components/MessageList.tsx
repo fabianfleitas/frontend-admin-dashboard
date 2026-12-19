@@ -1,3 +1,4 @@
+/** Lista de mensajes del playground con auto-scroll y estado de generación. */
 import { useEffect, useRef } from 'react'
 import { Bot } from 'lucide-react'
 import { MessageBubble } from './MessageBubble'

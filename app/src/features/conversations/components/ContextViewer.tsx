@@ -1,3 +1,4 @@
+/** Adaptador del panel de contexto de chat para el detalle administrativo, con estado vacío propio. */
 import { ContextPanel as ChatContextPanel } from '@/features/chat/components/ContextPanel'
 import { EmptyState } from '@/components/feedback/EmptyState'
 import { FileText } from 'lucide-react'

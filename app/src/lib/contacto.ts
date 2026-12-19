@@ -1,3 +1,4 @@
+/** Construcción de enlaces `mailto:` para contacto comercial (público, sin API). */
 export const CONTACTO_EMAIL = (import.meta.env.VITE_CONTACTO_EMAIL ?? '').trim()
 
 interface MailtoInput {
@@ -6,6 +7,7 @@ interface MailtoInput {
   email?: string
 }
 
+/** Devuelve el enlace `mailto:` con asunto/cuerpo codificados, o `null` si no hay destino. */
 export function buildMailto({
   subject,
   body,
@@ -16,6 +18,7 @@ export function buildMailto({
   return `mailto:${destino}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
+/** Plantilla de correo para solicitar una propuesta comercial. */
 export function mailtoPropuesta(email?: string): string | null {
   return buildMailto({
     subject: 'Solicitud de propuesta para Voxia',

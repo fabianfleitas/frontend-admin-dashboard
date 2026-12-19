@@ -1,3 +1,7 @@
+/**
+ * Panel de conversación del playground: historial, entrada de texto, grabación
+ * de voz y adjunto de archivos de audio (`audio/*`).
+ */
 import { useRef } from 'react'
 import { Plus, Trash2, Copy, Paperclip } from 'lucide-react'
 import { Button } from '@/components/common/Button'
@@ -32,6 +36,7 @@ export function ConversationPanel({
 }: ConversationPanelProps) {
   const audioInputRef = useRef<HTMLInputElement>(null)
 
+  // Enter envía y Shift+Enter inserta salto de línea.
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
@@ -43,6 +48,7 @@ export function ConversationPanel({
     const file = e.target.files?.[0]
     if (!file || disabled) return
     onSendVoice(file)
+    // Limpia el input para permitir seleccionar de nuevo el mismo archivo.
     if (audioInputRef.current) audioInputRef.current.value = ''
   }
 

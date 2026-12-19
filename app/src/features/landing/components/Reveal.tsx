@@ -1,3 +1,4 @@
+// Primitivas de animación al entrar en viewport (reveal individual y en grupo escalonado).
 import type { ReactNode } from 'react'
 import type { Variants } from 'motion/react'
 import * as m from 'motion/react-m'
@@ -12,6 +13,7 @@ const TAGS = {
   ul: m.ul,
 } as const
 
+/** Etiquetas soportadas por los componentes de reveal. */
 export type RevealTag = keyof typeof TAGS
 
 interface RevealBaseProps {
@@ -36,6 +38,7 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
 }
 
+/** Anima un bloque al entrar en viewport una sola vez; `amount` es la fracción visible mínima. */
 export function Reveal({ children, className, as = 'div', amount = 0.25, delay = 0 }: RevealProps) {
   const Tag = TAGS[as]
   return (
@@ -51,6 +54,7 @@ export function Reveal({ children, className, as = 'div', amount = 0.25, delay =
   )
 }
 
+/** Contenedor que orquesta la entrada escalonada de `RevealItem` hijos. */
 export function RevealGroup({
   children,
   className,
@@ -76,6 +80,7 @@ interface RevealItemProps extends RevealBaseProps {
   as?: RevealTag
 }
 
+/** Elemento animado que hereda el estado `hidden`/`visible` de su `RevealGroup`. */
 export function RevealItem({ children, className, as = 'div' }: RevealItemProps) {
   const Tag = TAGS[as]
   return (

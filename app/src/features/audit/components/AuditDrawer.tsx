@@ -1,3 +1,8 @@
+/**
+ * Drawer de detalle de un registro de auditoría.
+ * Muestra scores y observaciones; si hay `mensaje_id`, enlaza a Conversations
+ * porque el endpoint no devuelve prompt ni respuesta.
+ */
 import { useNavigate } from 'react-router-dom'
 import { ExternalLink, ShieldCheck } from 'lucide-react'
 import { Drawer } from '@/components/common/Drawer'
@@ -11,6 +16,7 @@ interface AuditDrawerProps {
   onClose: () => void
 }
 
+/** Color semántico según umbrales de score (0.85 y 0.6). */
 function scoreTone(value: number | null): string {
   if (value === null) return 'text-muted-foreground'
   if (value >= 0.85) return 'text-success'
@@ -18,6 +24,7 @@ function scoreTone(value: number | null): string {
   return 'text-danger'
 }
 
+/** Panel lateral con detalle, cambios, scores y enlace a la conversación asociada. */
 export function AuditDrawer({ log, onClose }: AuditDrawerProps) {
   const navigate = useNavigate()
   const open = log !== null
@@ -31,7 +38,7 @@ export function AuditDrawer({ log, onClose }: AuditDrawerProps) {
         log
           ? log.mensaje_id !== null
             ? `Mensaje #${log.mensaje_id}`
-            : 'Acción de gestión'
+            : log.accion ?? 'Acción de gestión'
           : undefined
       }
       size="lg"
@@ -57,12 +64,71 @@ export function AuditDrawer({ log, onClose }: AuditDrawerProps) {
               <dd className="font-mono text-foreground">
                 {log.mensaje_id !== null ? `#${log.mensaje_id}` : '— (acción de gestión)'}
               </dd>
+              {log.accion && (
+                <>
+                  <dt className="text-muted-foreground">Acción</dt>
+                  <dd className="font-mono text-xs text-foreground">{log.accion}</dd>
+                </>
+              )}
+              {log.entidad && (
+                <>
+                  <dt className="text-muted-foreground">Entidad</dt>
+                  <dd className="font-mono text-xs text-foreground">
+                    {log.entidad}
+                    {log.entidad_id ? ` #${log.entidad_id}` : ''}
+                  </dd>
+                </>
+              )}
+              {(log.actor_email || log.actor_nombre || log.external_auth_id) && (
+                <>
+                  <dt className="text-muted-foreground">Actor</dt>
+                  <dd className="break-all text-foreground">
+                    {log.actor_nombre ?? log.actor_email ?? log.external_auth_id}
+                    {log.actor_nombre && log.actor_email ? ` · ${log.actor_email}` : ''}
+                    {log.external_auth_id && (
+                      <span className="block font-mono text-xs text-muted-foreground">
+                        {log.external_auth_id}
+                      </span>
+                    )}
+                  </dd>
+                </>
+              )}
+              {log.ip && (
+                <>
+                  <dt className="text-muted-foreground">IP</dt>
+                  <dd className="font-mono text-xs text-foreground">{log.ip}</dd>
+                </>
+              )}
               <dt className="text-muted-foreground">Fecha evaluación</dt>
               <dd className="font-medium text-foreground">
                 {formatDate(log.fecha_evaluacion)}
               </dd>
             </dl>
           </section>
+
+          {(log.datos_antes || log.datos_despues) && (
+            <section className="space-y-3">
+              <SectionTitle title="Cambios" />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    Antes
+                  </p>
+                  <pre className="max-h-60 overflow-auto rounded-md border bg-muted/30 p-3 text-xs text-foreground">
+                    {log.datos_antes ? JSON.stringify(log.datos_antes, null, 2) : '—'}
+                  </pre>
+                </div>
+                <div>
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    Después
+                  </p>
+                  <pre className="max-h-60 overflow-auto rounded-md border bg-muted/30 p-3 text-xs text-foreground">
+                    {log.datos_despues ? JSON.stringify(log.datos_despues, null, 2) : '—'}
+                  </pre>
+                </div>
+              </div>
+            </section>
+          )}
 
           <section className="space-y-3">
             <SectionTitle title="Scores de evaluación" />
@@ -99,8 +165,8 @@ export function AuditDrawer({ log, onClose }: AuditDrawerProps) {
                 <>
                   Este registro corresponde a una <strong>acción de gestión</strong> (por ejemplo,
                   subir un documento, crear una categoría o administrar la plataforma) y no está
-                  vinculado a una conversación. El tipo de acción se indica en{' '}
-                  <code>observaciones</code>.
+                  vinculado a una conversación. La acción se indica en <code>accion</code> y el
+                  detalle en <code>observaciones</code>.
                 </>
               )}
             </p>
@@ -111,6 +177,7 @@ export function AuditDrawer({ log, onClose }: AuditDrawerProps) {
   )
 }
 
+/** Tarjeta de score que muestra el valor como porcentaje o un guion si es nulo. */
 function ScoreCard({ label, value }: { label: string; value: number | null }) {
   return (
     <div className="rounded-md border bg-surface px-3 py-2 text-center">

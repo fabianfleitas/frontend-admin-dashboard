@@ -1,3 +1,4 @@
+/** Tipos de la consola superadmin (instituciones, miembros, planes). */
 export interface InstitutionOut {
   id: number
   codigo: string | null
@@ -24,6 +25,7 @@ export interface MemberOut {
   full_name: string | null
 }
 
+/** Alta de miembro: el backend espera estos dos campos directos, sin `payload` ni `auth`. */
 export interface MemberIn {
   external_auth_id: string
   tipo_miembro: string

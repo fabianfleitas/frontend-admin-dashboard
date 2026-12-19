@@ -1,3 +1,4 @@
+// Sección pública de acceso: perfiles de la plataforma y CTA de solicitud.
 import { Link } from 'react-router-dom'
 import { ArrowRight, GraduationCap, Building2, ShieldCheck } from 'lucide-react'
 import { Reveal, RevealGroup, RevealItem } from './Reveal'
@@ -13,8 +14,7 @@ const INTERFACES: Interface[] = [
   {
     icon: GraduationCap,
     audience: 'Estudiantes',
-    description:
-      'Consultan por voz o texto y evalúan la respuesta, con el detalle de las fuentes que la respaldan.',
+    description: 'Consultan por voz o texto y ven las fuentes de cada respuesta.',
     capabilities: [
       'Consulta por voz o texto',
       'Panel de fuentes por respuesta',
@@ -24,8 +24,7 @@ const INTERFACES: Interface[] = [
   {
     icon: Building2,
     audience: 'Administración institucional',
-    description:
-      'El equipo de secretaría gestiona la documentación y supervisa el funcionamiento del asistente.',
+    description: 'El equipo gestiona la documentación y supervisa al asistente.',
     capabilities: [
       'Documentos, categorías y versiones',
       'Conversaciones y derivaciones',
@@ -35,8 +34,7 @@ const INTERFACES: Interface[] = [
   {
     icon: ShieldCheck,
     audience: 'Administración de plataforma',
-    description:
-      'La operación global gestiona instituciones, accesos, planes y suscripciones desde una consola única.',
+    description: 'Gestiona instituciones, accesos, planes y suscripciones desde una consola.',
     capabilities: [
       'Instituciones, miembros y usuarios',
       'Planes y suscripciones',
@@ -45,6 +43,7 @@ const INTERFACES: Interface[] = [
   },
 ]
 
+/** Presenta las tres interfaces (estudiante, administración institucional y plataforma). */
 export function AccesoSection() {
   return (
     <section id="acceso" className="border-b border-line-subtle bg-surface-canvas">
@@ -86,11 +85,18 @@ export function AccesoSection() {
             El acceso se habilita por institución
           </h3>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-text-secondary">
-            No hay registro público. El administrador de la institución solicita la habilitación, se
-            crea la cuenta de cada persona y se asigna su perfil correspondiente. Las condiciones
-            comerciales —planes, alcance y facturación— se acordan con la institución antes de
-            habilitar el servicio.
+            No hay registro público: el administrador solicita la habilitación y se crea la cuenta de
+            cada persona con su perfil.
           </p>
+          <details className="mx-auto mt-3 max-w-2xl">
+            <summary className="cursor-pointer text-sm font-medium text-brand-primary">
+              Ver condiciones
+            </summary>
+            <p className="mt-2 text-sm text-text-secondary">
+              Las condiciones comerciales —planes, alcance y facturación— se acuerdan con la
+              institución antes de habilitar el servicio.
+            </p>
+          </details>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/solicitar-acceso"

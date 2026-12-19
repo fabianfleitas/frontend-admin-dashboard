@@ -1,6 +1,8 @@
 import { type ReactNode } from 'react'
 import { AlertTriangle, RefreshCw } from 'lucide-react'
 
+// Estado de error con acción de reintento opcional.
+
 interface ErrorStateProps {
   message?: string
   onRetry?: () => void
@@ -8,6 +10,10 @@ interface ErrorStateProps {
   icon?: ReactNode
 }
 
+/**
+ * Aviso de error accesible (`role="alert"`) con icono configurable y botón de
+ * reintento cuando se proporciona `onRetry`.
+ */
 export function ErrorState({
   message = 'No fue posible obtener la información.',
   onRetry,

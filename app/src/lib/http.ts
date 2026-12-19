@@ -1,3 +1,10 @@
+/**
+ * Cliente HTTP autenticado contra el backend FastAPI.
+ *
+ * Envía siempre `Authorization: Bearer <jwt>` (token de Supabase leído con
+ * `getSession()`, nunca con `getUser()` como gate). Ante un 401 clasifica el
+ * `detail` para distinguir fallos fatales de sesión de fallos transitorios.
+ */
 import { supabase } from './supabase'
 import {
   classifyUnauthorized,
@@ -12,6 +19,7 @@ if (!API_URL) {
   console.warn('[http] VITE_API_URL no está configurada en el entorno.')
 }
 
+/** Error HTTP tipado que conserva `status` y el `detail` crudo del backend. */
 export class ApiError extends Error {
   status: number
   detail: unknown
@@ -24,10 +32,15 @@ export class ApiError extends Error {
   }
 }
 
+/** `true` solo si el error es un `ApiError` con status 404. */
 export function isNotFound(error: unknown): boolean {
   return error instanceof ApiError && error.status === 404
 }
 
+/**
+ * Opciones de `request`: `body` se serializa a JSON (o se envía tal cual si es
+ * `FormData` con `multipart`), `query` omite valores nulos/indefinidos.
+ */
 export interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown
   query?: Record<string, string | number | boolean | null | undefined>
@@ -67,6 +80,7 @@ function buildUrl(path: string, query?: RequestOptions['query']): string {
   return url.toString()
 }
 
+/** Lee el cuerpo de error como JSON y, si falla, como texto plano. */
 async function parseErrorBody(res: Response): Promise<unknown> {
   try {
     return await res.json()
@@ -115,6 +129,11 @@ function tokenAgeMs(token: string | null): number | null {
   }
 }
 
+/**
+ * Registra el diagnóstico del 401 (`[auth]`) y solo cierra la sesión si el
+ * veredicto es `session_fatal`; un veredicto `transient` (o desconocido) se
+ * limita a propagar el error para que React Query reintente.
+ */
 function handleUnauthorized(
   path: string,
   detail: unknown,
@@ -133,12 +152,20 @@ function handleUnauthorized(
   }
 }
 
+/** Envía el request sobrescribiendo el header `Authorization` con el token dado. */
 async function send(url: string, init: RequestInit, token: string | null): Promise<Response> {
   const headers = new Headers(init.headers)
   headers.set('Authorization', `Bearer ${token}`)
   return fetch(url, { ...init, headers })
 }
 
+/**
+ * Ejecuta una petición autenticada.
+ *
+ * - Sin token lanza `SessionMissingError` antes de llamar a `fetch`.
+ * - Ante 401 reintenta una sola vez si el token cambió en vuelo (refresh).
+ * - 204 devuelve `undefined`; `responseType: 'blob'` devuelve un `Blob`.
+ */
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { body: dataBody, query, headers, multipart, responseType, ...rest } = options
 

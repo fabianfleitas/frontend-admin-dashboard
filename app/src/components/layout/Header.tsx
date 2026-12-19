@@ -5,6 +5,12 @@ import { useAuthStore } from '@/stores/auth.store'
 import { memberTypeLabel } from '@/lib/roles'
 import { Breadcrumb } from './Breadcrumb'
 
+// Cabecera superior con migas de pan, identidad del usuario y cierre de sesión.
+
+/**
+ * Muestra el usuario autenticado (avatar o inicial), su tipo de miembro y, si
+ * aplica, la insignia de administrador de plataforma.
+ */
 export function Header() {
   const user = useAuthStore((s) => s.user)
   const profile = useAuthStore((s) => s.profile)
@@ -15,6 +21,7 @@ export function Header() {
   const initial = (displayName || '?').slice(0, 1).toUpperCase()
   const avatarUrl = user?.user_metadata?.avatar_url as string | undefined
 
+  // Cierra la sesión Supabase y limpia el usuario antes de redirigir al login.
   async function handleLogout() {
     await supabase.auth.signOut()
     setUser(null)

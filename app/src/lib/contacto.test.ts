@@ -1,3 +1,4 @@
+/** Tests de la plantilla `mailto` de solicitud de propuesta. */
 import { describe, expect, it } from 'vitest'
 import { mailtoPropuesta } from './contacto'
 

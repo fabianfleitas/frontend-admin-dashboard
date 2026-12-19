@@ -1,3 +1,5 @@
+// Datos de planes y condiciones comerciales usados por la sección pública de planes.
+/** Tramo de suscripción anual según cantidad máxima de usuarios. */
 export interface Plan {
   id: string
   nombre: string
@@ -6,6 +8,7 @@ export interface Plan {
   etiqueta?: string
 }
 
+/** Servicio adicional cotizado aparte del plan anual. */
 export interface Condicion {
   id: string
   concepto: string
@@ -15,8 +18,10 @@ export interface Condicion {
   nota?: string
 }
 
+/** Prefijo monetario guaraní. */
 export const MONEDA = 'Gs.'
 
+/** Tramo por cantidad de usuarios y precio anual de referencia (en guaraníes). */
 export const PLANES: Plan[] = [
   {
     id: 'p-500',
@@ -31,6 +36,7 @@ export const PLANES: Plan[] = [
   { id: 'p-10000', nombre: 'Hasta 10.000 usuarios', maxUsuarios: 10000, precioAnual: 49500000 },
 ]
 
+/** Condiciones comerciales adicionales: implementación, integración y consumo de IA. */
 export const CONDICIONES: Condicion[] = [
   {
     id: 'implementacion',
@@ -60,6 +66,7 @@ export const CONDICIONES: Condicion[] = [
   },
 ]
 
+/** Aclaración legal: los montos son referencias, no precios firmes de mercado. */
 export const AVISO_REFERENCIA =
   'Estos importes son valores de referencia derivados de la modelización económica del proyecto y no constituyen precios de mercado firmes. El monto final depende del alcance, las integraciones requeridas y las condiciones acordadas con la institución.'
 

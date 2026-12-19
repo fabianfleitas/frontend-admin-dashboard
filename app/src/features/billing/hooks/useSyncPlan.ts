@@ -3,6 +3,7 @@ import { syncPlanWithStripe } from '../api/billing.service'
 import type { StripePlanSyncIn } from '../types'
 import { toast } from '@/stores/toast.store'
 
+/** Mutación para sincronizar el plan con Stripe; invalida `['plan']`. */
 export function useSyncPlan() {
   const qc = useQueryClient()
   return useMutation({

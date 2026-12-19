@@ -1,3 +1,4 @@
+/** Aviso para usuarios autenticados sin membresía institucional activa (guard de rutas). */
 import { Link, useNavigate } from 'react-router-dom'
 import { ShieldAlert } from 'lucide-react'
 import { Button } from '@/components/common/Button'
@@ -9,6 +10,7 @@ export function NoMembershipPage() {
   const navigate = useNavigate()
   const setUser = useAuthStore((s) => s.setUser)
 
+  // Limpia también el store para no depender del evento de auth al navegar.
   async function handleLogout() {
     await supabase.auth.signOut()
     setUser(null)

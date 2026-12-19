@@ -1,3 +1,4 @@
+// Página de escalamientos derivados a Secretaría: filtro por estado, paginación y resolución.
 import { useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { Button } from '@/components/common/Button'
@@ -17,6 +18,7 @@ const ESTADO_OPTIONS = [
   { value: 'CANCELLED', label: 'Cancelado' },
 ]
 
+/** Listado de escalamientos con filtro de estado; cambiar el filtro reinicia la paginación. */
 export function EscalamientosPage() {
   const [estado, setEstado] = useState('')
   const [offset, setOffset] = useState(0)
@@ -27,6 +29,7 @@ export function EscalamientosPage() {
     offset,
   })
 
+  // La fila en curso se identifica con las variables de la mutación pendiente.
   const resolveMutation = useResolveEscalamiento()
 
   return (

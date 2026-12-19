@@ -1,3 +1,4 @@
+/** Contrato de facturación institucional (planes, suscripción, pagos, comprobantes y acciones Stripe). */
 export interface PlanOut {
   id: number
   codigo: string | null

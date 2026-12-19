@@ -1,3 +1,4 @@
+// Pruebas de los datos comerciales y del formateo monetario de planes.
 import { describe, expect, it } from 'vitest'
 import { AVISO_REFERENCIA, CONDICIONES, MONEDA, PLANES, formatearGuaranies } from './planes'
 

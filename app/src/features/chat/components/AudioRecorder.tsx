@@ -1,3 +1,7 @@
+/**
+ * Grabador de audio opcional del playground con MediaRecorder.
+ * Negocia el primer MIME soportado por el navegador y entrega un `File` al enviar.
+ */
 import { useEffect, useRef, useState } from 'react'
 import { Mic, Square, X } from 'lucide-react'
 import { Button } from '@/components/common/Button'
@@ -8,6 +12,7 @@ interface AudioRecorderProps {
   disabled?: boolean
 }
 
+/** El formato de grabación varía por navegador (webm/mp4/ogg/wav); el backend valida al STT. */
 function pickMimeType(): string {
   if (typeof window.MediaRecorder === 'undefined') return ''
   const candidates = ['audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/wav']
@@ -35,6 +40,7 @@ export function AudioRecorder({ onRecorded, disabled = false }: AudioRecorderPro
   const chunksRef = useRef<Blob[]>([])
   const timerRef = useRef<number | null>(null)
 
+  // Al desmontar corta el micrófono y el cronómetro aunque haya grabación activa.
   useEffect(() => {
     return () => {
       streamRef.current?.getTracks().forEach((t) => t.stop())
@@ -63,6 +69,7 @@ export function AudioRecorder({ onRecorded, disabled = false }: AudioRecorderPro
     try {
       recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream)
     } catch {
+      // Si el MIME negociado falla (p. ej. Safari), cae al constructor por defecto.
       recorder = new MediaRecorder(stream)
     }
     recorderRef.current = recorder

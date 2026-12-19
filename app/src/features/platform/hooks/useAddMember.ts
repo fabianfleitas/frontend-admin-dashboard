@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { addMember } from '../api/platform.service'
 import type { MemberIn } from '../types'
 
+/** Añade un miembro a una institución; invalida las queries de `['platform', 'institution']`. */
 export function useAddMember() {
   const qc = useQueryClient()
   return useMutation({

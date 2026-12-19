@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
+// Diálogo modal centrado y renderizado en un portal sobre `document.body`.
+
 interface ModalProps {
   open: boolean
   onClose: () => void
@@ -19,6 +21,11 @@ const SIZES = {
   lg: 'max-w-2xl',
 }
 
+/**
+ * Ventana modal con título, descripción opcional y pie configurable.
+ * Cierra con Escape o al pulsar el fondo; usa `role="dialog"` con
+ * `aria-modal` y `aria-labelledby`.
+ */
 export function Modal({
   open,
   onClose,
@@ -28,6 +35,7 @@ export function Modal({
   footer,
   size = 'md',
 }: ModalProps) {
+  // Registra el atajo de teclado solo mientras el modal está abierto.
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {

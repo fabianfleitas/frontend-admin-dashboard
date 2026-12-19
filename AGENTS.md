@@ -4,6 +4,8 @@
 
 The **Admin Dashboard SPA** under `app/` (React 19 + Vite + TypeScript + Tailwind + TanStack Query + Zustand + Supabase Auth). The external FastAPI backend (repo `backend-agent-system`, source of truth: `openapi.current.json`) lives in another repo — do not assume backend code here, only the API client.
 
+> Pendientes vigentes: [`../PENDIENTES.md`](../PENDIENTES.md). Plan de pruebas: [`../PRUEBAS_PENDIENTES.md`](../PRUEBAS_PENDIENTES.md). No crear listas paralelas en este repo.
+
 ## Source of truth
 
 The API contract lives in the backend repo (`backend-agent-system/openapi.current.json`, OpenAPI 3.1, regenerated from the FastAPI app). It is the **source of truth** for real endpoint shapes/auth (currently `Authorization: Bearer <jwt>`); trust it over prose when they conflict. The backend repo also holds `FRONTEND_API_INTEGRATION.md` (contract details) and the `bruno/` collection.
@@ -26,7 +28,9 @@ app/                      # SPA root (Vite project)
   .env.example            # VITE_API_URL, VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
 ```
 
-Features: `landing` (página pública + términos, rutas `/` y `/terminos`), `auth`, `dashboard`, `documents`, `chat` (Playground), `conversations`, `analytics`, `audit`, `users`, `settings`, `feedback`, `escalamientos` (derivación a operador: listado con filtro por estado, enlace a conversación y acción "Resolver", ruta `/escalamientos` guard `staff`). `landing` es público (fuera de `ProtectedRoute`). `SessionProvider` (montado una vez en `providers`) es la única fuente de verdad de la sesión Supabase — `useSession()` es un selector puro de Zustand, sin efectos. `SessionIdleWatcher` (montado en `providers`) cierra la sesión por inactividad según `VITE_SESSION_IDLE_MINUTES` (default 30, 0 = desactivado). `billing`, `institution` y `platform` son **módulos productivos** (Fase 5 + cierre integral): `BillingPage` (lectura + acciones Stripe: checkout/portal, cancel/reactivate, change-plan con `GET /api/admin/plans`, sync-plan, historial), `InstitutionPage` (perfil + snapshot), `PlatformPage` (consola superadmin con instituciones, miembros, métricas, audit, usuarios, planes, suscripciones). El contrato real está en el repo backend (`backend-agent-system/openapi.current.json`).
+Features: `landing` (página pública + términos y privacidad, rutas `/`, `/terminos` y `/privacidad`), `auth`, `dashboard`, `documents`, `chat` (Playground), `conversations`, `analytics`, `audit`, `users`, `settings`, `feedback`, `escalamientos` (derivación a operador: listado con filtro por estado, enlace a conversación y acción "Resolver", ruta `/escalamientos` guard `staff`). `landing` es público (fuera de `ProtectedRoute`). `SessionProvider` (montado una vez en `providers`) es la única fuente de verdad de la sesión Supabase — `useSession()` es un selector puro de Zustand, sin efectos. `SessionIdleWatcher` (montado en `providers`) cierra la sesión por inactividad según `VITE_SESSION_IDLE_MINUTES` (default 30, 0 = desactivado). `billing`, `institution` y `platform` son **módulos productivos** (Fase 5 + cierre integral): `BillingPage` (lectura + acciones Stripe: checkout/portal, cancel/reactivate, change-plan con `GET /api/admin/plans`, sync-plan, historial), `InstitutionPage` (perfil + snapshot), `PlatformPage` (consola superadmin con instituciones, miembros, métricas, audit, usuarios, planes, suscripciones). El contrato real está en el repo backend (`backend-agent-system/openapi.current.json`).
+
+`ConversationsPage` es **institucional**: usa `GET /api/admin/conversations` y `GET /api/admin/conversations/{id}` con guard `staff` (ADMIN|SECRETARIA) y aislamiento por institución. El botón "Ocultar" solo se muestra para conversaciones propias; ocultar conversaciones ajenas no está permitido desde el dashboard.
 
 ## Developer commands
 
@@ -54,6 +58,8 @@ The backend validates **Supabase JWTs directly**. `lib/http.ts` must send the Su
 Métodos de login en el front (`LoginPage`) según flags (`src/lib/auth-methods.ts`): `VITE_AUTH_EMAIL_PASSWORD_ENABLED` (correo+contraseña vía `supabase.auth.signInWithPassword`; default **false**) y `VITE_AUTH_GOOGLE_ENABLED` (default **true**). Un valor distinto de `'true'` desactiva el método; vacío/sin definir cae al default. El login por correo no requiere cambios de backend: el token resultante se valida igual que el de Google.
 
 The delegated headers `X-External-Auth-Id`, `X-Auth-Provider`, `X-User-Type` and `X-User-Email` are **obsolete** — do not send them.
+
+El formulario público `/solicitar-acceso` usa Cloudflare Turnstile si `VITE_TURNSTILE_SITE_KEY` está configurada (el widget solo se muestra con site key). El backend valida el token cuando tiene `CAPTCHA_ENABLED=true`; el frontend envía `captcha_token` y trata `400`/`503` como error de verificación. Sin site key, el formulario sigue operativo con honeypot y rate limit.
 
 `GET /me` is the source of truth for the UI session. Permission model:
 
@@ -89,6 +95,7 @@ These were the cause of intermittent logouts when navigating between sections:
 ## Conventions when editing docs
 
 - Keep content in Spanish to match existing files.
+- `TermsPage` y `PrivacyPage` deben mantener la misma redacción que `student-module/src/content/legal.ts`; si cambia una versión, actualizar ambas y la fecha de vigencia.
 - The API contract lives in the backend repo (`backend-agent-system/openapi.current.json`); favor amending that over creating new ad-hoc docs in this repo.
 
 ## Code conventions (app/)

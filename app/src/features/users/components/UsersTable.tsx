@@ -1,3 +1,4 @@
+// Tabla de usuarios con búsqueda local, badges de membresía/rol y datos institucionales.
 import { cn } from '@/lib/utils'
 import { formatDate } from '@/lib/utils'
 import { Skeleton } from '@/components/feedback/Skeleton'
@@ -13,6 +14,7 @@ interface UsersTableProps {
   search?: string
 }
 
+/** Coincidencia de búsqueda local (texto ya normalizado a minúsculas) sobre campos visibles. */
 function matchSearch(user: UserOut, q: string): boolean {
   return (
     user.external_auth_id.toLowerCase().includes(q) ||
@@ -23,6 +25,10 @@ function matchSearch(user: UserOut, q: string): boolean {
   )
 }
 
+/**
+ * Tabla de usuarios. El filtro `search` se aplica en cliente sobre la página actual,
+ * no reemplaza la paginación del backend.
+ */
 export function UsersTable({ users, loading = false, search = '' }: UsersTableProps) {
   const q = search.trim().toLowerCase()
   const filtered = q ? users.filter((u) => matchSearch(u, q)) : users

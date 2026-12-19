@@ -1,3 +1,4 @@
+/** Diálogo de gestión de categorías: listado, creación, edición y desactivación. */
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -27,6 +28,7 @@ interface CategoryFormModalProps {
   editing: CategoryOut | null
 }
 
+/** Modal principal de categorías; delega el alta/edición en CategoryFormModal. */
 export function CategoriesDialog({ open, onClose }: CategoriesDialogProps) {
   const categoriesQuery = useCategories()
   const [formOpen, setFormOpen] = useState(false)
@@ -44,6 +46,7 @@ export function CategoriesDialog({ open, onClose }: CategoriesDialogProps) {
     setEditing(null)
   }
 
+  // DELETE desactiva la categoría en backend; no elimina documentos asociados.
   async function handleDelete() {
     if (!confirmDelete) return
     try {
@@ -132,6 +135,7 @@ export function CategoriesDialog({ open, onClose }: CategoriesDialogProps) {
                     <Pencil size={14} aria-hidden />
                     Editar
                   </Button>
+                  {/* Solo se permite desactivar categorías actualmente activas. */}
                   <Button
                     variant="ghost"
                     size="sm"
@@ -186,6 +190,7 @@ export function CategoriesDialog({ open, onClose }: CategoriesDialogProps) {
   )
 }
 
+/** Formulario reutilizado para crear o editar una categoría según `editing`. */
 function CategoryFormModal({ open, onClose, editing }: CategoryFormModalProps) {
   const createCategory = useCreateCategory()
   const updateCategory = useUpdateCategory()
@@ -213,6 +218,7 @@ function CategoryFormModal({ open, onClose, editing }: CategoryFormModalProps) {
   }
 
   async function onSubmit(values: CategoryFormResolved) {
+    // Descripción vacía se normaliza a null para el contrato del backend.
     const input = { nombre: values.nombre, descripcion: values.descripcion || null }
     try {
       if (isEditing && editing) {

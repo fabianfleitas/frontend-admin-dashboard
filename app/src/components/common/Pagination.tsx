@@ -1,6 +1,8 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from './Button'
 
+// Controles de paginación basados en `offset` y `limit`.
+
 interface PaginationProps {
   total: number
   limit: number
@@ -8,6 +10,11 @@ interface PaginationProps {
   onPageChange: (offset: number) => void
 }
 
+/**
+ * Paginador numérico con botones anterior/siguiente.
+ * Notifica el nuevo `offset` mediante `onPageChange` y anuncia la página
+ * actual con `aria-current`.
+ */
 export function Pagination({ total, limit, offset, onPageChange }: PaginationProps) {
   const currentPage = Math.floor(offset / limit) + 1
   const totalPages = Math.max(1, Math.ceil(total / limit))

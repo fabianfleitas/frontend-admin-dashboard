@@ -1,3 +1,7 @@
+/**
+ * Reproductor de la respuesta TTS. Descarga el audio bajo demanda desde
+ * `GET /api/chat/audio/{id}` (404 si el TTS está deshabilitado o falló).
+ */
 import { useEffect, useRef, useState } from 'react'
 import { Headphones } from 'lucide-react'
 import { Button } from '@/components/common/Button'
@@ -14,6 +18,7 @@ export function AudioPlayer({ audioInteractionId }: AudioPlayerProps) {
   const [loading, setLoading] = useState(false)
   const urlRef = useRef<string | null>(null)
 
+  // Libera el object URL al desmontar para evitar fugas de memoria.
   useEffect(() => {
     return () => {
       if (urlRef.current) URL.revokeObjectURL(urlRef.current)

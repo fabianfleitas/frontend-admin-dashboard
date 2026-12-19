@@ -1,7 +1,9 @@
+// CTA final de la landing con acceso directo al login.
 import { ArrowRight } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { Reveal } from './Reveal'
 
+/** Bloque de cierre con marca y botón para acceder al panel. */
 export function CTASection() {
   return (
     <section className="bg-brand-900 text-white">
@@ -16,9 +18,7 @@ export function CTASection() {
           ¿Empezamos con la documentación de tu institución?
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-white/80">
-          La habilitación se coordina con el administrador de la institución. Una vez creada la
-          cuenta, el equipo carga su documentación y el asistente queda disponible para los
-          estudiantes.
+          Coordinamos la habilitación con el administrador de tu institución.
         </p>
         <div className="mt-8 flex justify-center">
           <button

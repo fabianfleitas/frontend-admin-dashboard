@@ -25,8 +25,13 @@ import { exportCsv } from '@/lib/download'
 
 type Tab = 'institutions' | 'metrics' | 'audit' | 'users' | 'plans' | 'subscriptions' | 'pagos' | 'comprobantes'
 
+/**
+ * Consola de superadmin (guard `isPlatformAdmin`): pestañas de instituciones y miembros,
+ * métricas globales, auditoría, usuarios, planes, suscripciones, pagos y comprobantes.
+ */
 export function PlatformPage() {
   const [tab, setTab] = useState<Tab>('institutions')
+  // Institución seleccionada para gestionar sus miembros en la pestaña de instituciones.
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [newExt, setNewExt] = useState('')
   const [newType, setNewType] = useState('ESTUDIANTE')
@@ -49,6 +54,7 @@ export function PlatformPage() {
   const pagosQ = usePlatformPagos({ limit: 20, offset: pagosOffset })
   const comprobantesQ = usePlatformComprobantes({ limit: 20, offset: comprobantesOffset })
 
+  // Las métricas se consultan siempre, aunque solo se muestren en su pestaña.
   const metricsQ = usePlatformMetrics()
   const tabs = [
     { key: 'institutions' as Tab, label: 'Instituciones', icon: Building2 },
@@ -112,6 +118,7 @@ export function PlatformPage() {
                 <select className="h-8 rounded-md border px-2 text-xs" value={newType} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setNewType(e.target.value)}>
                   <option value="ESTUDIANTE">Estudiante</option><option value="ADMIN">Admin</option><option value="SECRETARIA">Secretaria</option>
                 </select>
+                {/* Alta directa con MemberIn { external_auth_id, tipo_miembro }. */}
                 <Button size="sm" className="h-8" onClick={() => { if (newExt) add.mutate({ institutionId: selectedId, payload: { external_auth_id: newExt, tipo_miembro: newType } }); setNewExt(''); }}><Plus size={14} /></Button>
               </div>
               <div className="overflow-auto">

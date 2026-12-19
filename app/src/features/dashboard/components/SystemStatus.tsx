@@ -1,3 +1,4 @@
+/** Tarjeta de estado del sistema y de sus servicios dependientes (GET /ready). */
 import { CheckCircle2, XCircle } from 'lucide-react'
 import { Card } from '@/components/common/Card'
 import { Skeleton } from '@/components/feedback/Skeleton'
@@ -21,10 +22,12 @@ const SERVICE_LABELS: Record<string, string> = {
   openrouter: 'OpenRouter',
 }
 
+/** Traduce claves de servicio del backend a etiquetas legibles, con fallback a la clave. */
 function formatServiceName(key: string): string {
   return SERVICE_LABELS[key.toLowerCase()] ?? key
 }
 
+/** Muestra el estado global (ready/operativo) y el listado online/offline por servicio. */
 export function SystemStatus({ services, status, loading = false }: SystemStatusProps) {
   return (
     <Card className="space-y-4">

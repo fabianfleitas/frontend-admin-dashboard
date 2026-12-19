@@ -1,7 +1,12 @@
+/**
+ * Configuración global de React Query: reintentos acotados, sin refetch al
+ * enfocar la ventana y toasts de error centralizados (query/mutation caches).
+ */
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
 import { ApiError } from '@/lib/http'
 import { toast } from '@/stores/toast.store'
 
+/** Extrae un mensaje legible de `ApiError` (`detail` string, `detail.message` o mensaje propio). */
 function extractErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {
     if (typeof error.detail === 'string') return error.detail

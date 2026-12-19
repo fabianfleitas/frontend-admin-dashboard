@@ -28,6 +28,7 @@ interface PlanFormModalProps {
   editing: PlanOut | null
 }
 
+/** Modal de gestión de planes: listado, alta, edición y desactivación (soft-delete). */
 export function PlansDialog({ open, onClose }: PlansDialogProps) {
   const plansQuery = usePlatformPlans()
   const [formOpen, setFormOpen] = useState(false)
@@ -168,6 +169,7 @@ function PlanFormModal({ open, onClose, editing }: PlanFormModalProps) {
   const createPlan = useCreatePlan()
   const updatePlan = useUpdatePlan()
   const pending = createPlan.isPending || updatePlan.isPending
+  // El mismo modal sirve para alta y edición según el plan recibido.
   const isEditing = editing !== null
 
   const {

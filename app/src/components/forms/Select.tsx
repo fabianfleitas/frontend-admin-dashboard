@@ -1,3 +1,5 @@
+// Select nativo controlado que expone el valor como string en `onChange`.
+
 interface SelectProps
   extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'onChange'> {
   value: string
@@ -6,6 +8,10 @@ interface SelectProps
   placeholder?: string
 }
 
+/**
+ * Desplegable de opciones simples.
+ * La opción `placeholder`, si existe, usa valor vacío.
+ */
 export function Select({ value, onChange, options, placeholder, className, ...props }: SelectProps) {
   return (
     <select

@@ -1,3 +1,4 @@
+/** Esquema de validación del formulario de login por correo y contraseña. */
 import { z } from 'zod'
 
 export const loginSchema = z.object({

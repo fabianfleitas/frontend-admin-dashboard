@@ -1,3 +1,4 @@
+// Página pública principal: redirige al dashboard si hay sesión válida y compone las secciones con animaciones.
 import { LandingNav } from '../components/LandingNav'
 import { HeroSection } from '../components/HeroSection'
 import { ProblemSolutionSection } from '../components/ProblemSolutionSection'
@@ -14,6 +15,7 @@ import { useValidSession } from '@/features/auth/hooks/useValidSession'
 import { Navigate } from 'react-router-dom'
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 
+/** Si la sesión está cargada y validada, el usuario autenticado va directo a /dashboard. */
 export function LandingPage() {
   const { sessionLoaded, isAuthenticated } = useSession()
   const { sessionValid, sessionChecked } = useValidSession()
@@ -22,6 +24,7 @@ export function LandingPage() {
     return <Navigate to="/dashboard" replace />
   }
 
+  // LazyMotion con `strict` obliga a usar componentes `m.*`; reducedMotion respeta la preferencia del usuario.
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">

@@ -2,6 +2,9 @@ import { Outlet } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { Header } from './Header'
 
+// Estructura principal del dashboard: barra lateral fija, cabecera y contenido enrutado.
+
+/** Layout con `Sidebar`, `Header` y un `<main>` que aloja el `Outlet` de rutas. */
 export function DashboardLayout() {
   return (
     <div className="flex min-h-screen bg-background">

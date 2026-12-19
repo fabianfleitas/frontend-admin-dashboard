@@ -1,11 +1,14 @@
 import { Search } from 'lucide-react'
 
+// Campo de búsqueda controlado con icono decorativo.
+
 interface SearchBarProps {
   value: string
   onChange: (value: string) => void
   placeholder?: string
 }
 
+/** Input de búsqueda que delega el valor actual al callback `onChange`. */
 export function SearchBar({
   value,
   onChange,

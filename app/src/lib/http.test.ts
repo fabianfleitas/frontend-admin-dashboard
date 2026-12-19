@@ -1,3 +1,4 @@
+/** Tests unitarios de helpers de `http.ts` (`isNotFound`). */
 import { describe, expect, it } from 'vitest'
 import { ApiError, isNotFound } from './http'
 

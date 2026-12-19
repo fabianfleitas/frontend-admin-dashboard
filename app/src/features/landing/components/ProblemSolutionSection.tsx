@@ -1,19 +1,33 @@
+// Sección problema/solución en dos columnas con detalle desplegable.
 import { Reveal, RevealGroup, RevealItem } from './Reveal'
 
 const PROBLEMS: string[] = [
+  'Consultas repetidas todos los días sobre los mismos trámites.',
+  'Información dispersa entre WhatsApp, correo, teléfono y atención presencial.',
+  'Demoras y respuestas inconsistentes en los períodos de alta demanda.',
+]
+
+const SOLUTIONS: string[] = [
+  'Una base documental única, indexada y versionada.',
+  'Respuestas con las fuentes que las respaldan.',
+  'Derivación a Secretaría cuando la consulta no está cubierta.',
+]
+
+const PROBLEM_DETAIL: string[] = [
   'Las consultas más frecuentes se repiten todos los días: calendario académico, fechas de exámenes, matrícula, aranceles y becas.',
   'La atención se reparte entre varios canales —WhatsApp, correo, teléfono y presencial— y la información queda dispersa.',
   'En los períodos de alta demanda se acumulan demoras, tiempos de espera prolongados y respuestas que no siempre son uniformes.',
   'El personal de secretaría termina dedicando su jornada a preguntas que ya están respondidas en un documento.',
 ]
 
-const SOLUTIONS: string[] = [
+const SOLUTION_DETAIL: string[] = [
   'Una base de conocimiento única con los reglamentos y documentos de tu institución, indexados y versionados.',
   'Respuestas generadas a partir de esa documentación, con el detalle de las fuentes que las respaldan.',
   'Derivación a Secretaría cuando la consulta no está cubierta, en lugar de inventar una respuesta.',
   'Auditoría y métricas para ver qué preguntan los estudiantes y cuándo.',
 ]
 
+/** Contrapone la problemática de secretaría con la propuesta de valor. */
 export function ProblemSolutionSection() {
   return (
     <section className="border-b border-line-subtle bg-surface-canvas">
@@ -23,8 +37,7 @@ export function ProblemSolutionSection() {
             Menos consultas repetidas, más tiempo para lo que sí requiere una persona
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-text-secondary">
-            Voxia no reemplaza a la secretaría: se hace cargo de lo que ya está documentado y deja el
-            resto en manos del equipo.
+            Voxia se ocupa de lo que ya está documentado y deja el resto en manos del equipo.
           </p>
         </Reveal>
 
@@ -44,6 +57,16 @@ export function ProblemSolutionSection() {
                 </li>
               ))}
             </ul>
+            <details className="mt-5 border-t border-line-subtle pt-4">
+              <summary className="cursor-pointer text-sm font-medium text-brand-primary">
+                Ver el detalle
+              </summary>
+              <ul className="mt-3 space-y-3 text-sm text-text-secondary">
+                {PROBLEM_DETAIL.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </details>
           </RevealItem>
           <RevealItem className="rounded-xl border border-accent-border bg-accent-subtle/40 p-8">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">
@@ -60,6 +83,16 @@ export function ProblemSolutionSection() {
                 </li>
               ))}
             </ul>
+            <details className="mt-5 border-t border-line-subtle pt-4">
+              <summary className="cursor-pointer text-sm font-medium text-brand-primary">
+                Ver el detalle
+              </summary>
+              <ul className="mt-3 space-y-3 text-sm text-text-secondary">
+                {SOLUTION_DETAIL.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </details>
           </RevealItem>
         </RevealGroup>
       </div>

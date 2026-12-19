@@ -1,3 +1,4 @@
+// Página de retroalimentación: filtro por valoración, paginación y eliminación.
 import { useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { Button } from '@/components/common/Button'
@@ -19,6 +20,7 @@ const RATING_OPTIONS = [
   { value: '1', label: '1 (pésimo)' },
 ]
 
+/** Listado de feedback con filtro por rating; cambiar el filtro reinicia la paginación. */
 export function FeedbackPage() {
   const [rating, setRating] = useState('')
   const [offset, setOffset] = useState(0)
@@ -29,6 +31,7 @@ export function FeedbackPage() {
     offset,
   })
 
+  // La fila en curso se identifica con las variables de la mutación pendiente.
   const deleteMutation = useDeleteFeedback()
 
   return (

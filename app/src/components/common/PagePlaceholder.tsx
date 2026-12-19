@@ -1,8 +1,11 @@
+// Marcador para secciones aún no implementadas.
+
 interface PagePlaceholderProps {
   title: string
   description?: string
 }
 
+/** Muestra el título de la página y un aviso de módulo pendiente. */
 export function PagePlaceholder({ title, description }: PagePlaceholderProps) {
   return (
     <div className="space-y-4">

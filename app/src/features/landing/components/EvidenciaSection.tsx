@@ -1,3 +1,4 @@
+// Sección de evidencia: resultados del diagnóstico previo al desarrollo.
 import { Reveal, RevealGroup, RevealItem } from './Reveal'
 
 interface Stat {
@@ -6,6 +7,7 @@ interface Stat {
   source: string
 }
 
+// Estadísticas declaradas por 40 participantes; cada una indica su base de respuestas.
 const STATS: Stat[] = [
   {
     value: '87,5 %',
@@ -29,6 +31,7 @@ const STATS: Stat[] = [
   },
 ]
 
+/** Muestra las métricas del diagnóstico y una aclaración sobre su alcance. */
 export function EvidenciaSection() {
   return (
     <section id="evidencia" className="border-b border-line-subtle bg-surface-raised">
@@ -41,9 +44,7 @@ export function EvidenciaSection() {
             El problema, medido antes de construir la solución
           </h2>
           <p className="mt-3 text-text-secondary">
-            Antes de desarrollar el sistema se aplicó un cuestionario a personal de secretarías de
-            instituciones de educación superior privadas de Asunción. Estos son los resultados que
-            justifican el enfoque.
+            Cuestionario aplicado a 40 personas de secretarías de instituciones privadas de Asunción.
           </p>
         </Reveal>
 
@@ -64,12 +65,16 @@ export function EvidenciaSection() {
           ))}
         </RevealGroup>
 
-        <p className="mt-8 rounded-xl border border-line-subtle bg-surface-sunken px-5 py-4 text-sm text-text-secondary">
-          <strong className="font-semibold text-text-primary">Cómo leer estos datos:</strong> son
-          percepciones y condiciones declaradas por los participantes del diagnóstico. No son
-          mediciones del desempeño del sistema: la verificación técnica de la precisión de las
-          respuestas se realiza aparte, sobre un conjunto de consultas de prueba.
-        </p>
+        <details className="mt-8 rounded-xl border border-line-subtle bg-surface-sunken px-5 py-4">
+          <summary className="cursor-pointer text-sm font-semibold text-text-primary">
+            Cómo leer estos datos
+          </summary>
+          <p className="mt-2 text-sm text-text-secondary">
+            Son percepciones y condiciones declaradas por los participantes del diagnóstico. No son
+            mediciones del desempeño del sistema: la verificación técnica de la precisión de las
+            respuestas se realiza aparte, sobre un conjunto de consultas de prueba.
+          </p>
+        </details>
       </div>
     </section>
   )

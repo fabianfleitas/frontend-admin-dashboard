@@ -1,3 +1,4 @@
+/** Pruebas unitarias del traductor de errores de Supabase Auth. */
 import { describe, expect, it } from 'vitest'
 import { mapAuthError } from './auth-messages'
 

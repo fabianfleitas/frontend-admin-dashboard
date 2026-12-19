@@ -1,3 +1,4 @@
+/** Panel de filtros de analítica: periodo, categoría, modelo y documento. */
 import { Select } from '@/components/forms/Select'
 import { Info } from 'lucide-react'
 import { useCategories } from '@/features/documents/hooks/useCategories'
@@ -20,6 +21,7 @@ const PERIOD_OPTIONS = [
   { value: 'month', label: 'Este mes' },
 ]
 
+/** Selectores controlados que alimentan los filtros de GET /api/admin/metrics. */
 export function FiltersPanel({
   filters,
   onChange,
@@ -27,6 +29,7 @@ export function FiltersPanel({
   documentOptions = [],
 }: FiltersPanelProps & { modelOptions?: FilterOptions[]; documentOptions?: FilterOptions[] }) {
   const categoriesQuery = useCategories()
+  // Solo categorías activas son filtrables.
   const catOptions = (categoriesQuery.data?.items ?? [])
     .filter((c) => c.activo)
     .map((c) => ({

@@ -1,3 +1,4 @@
+/** Gráfico de línea Recharts para tendencias temporales. */
 import {
   ResponsiveContainer,
   LineChart,
@@ -18,6 +19,7 @@ interface ChartLineProps {
   color?: string
 }
 
+/** Renderiza una serie temporal label/value dentro de una tarjeta. */
 export function ChartLine({ title, data, color = 'var(--color-signal-600)' }: ChartLineProps) {
   return (
     <Card className="space-y-3">

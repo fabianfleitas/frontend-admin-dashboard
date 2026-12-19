@@ -1,3 +1,4 @@
+/** Tarjeta de acceso rápido que navega a una ruta interna. */
 import { Link } from 'react-router-dom'
 import { type LucideIcon, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -9,6 +10,7 @@ interface QuickActionCardProps {
   icon: LucideIcon
 }
 
+/** Enlace con icono, etiqueta y descripción breve. */
 export function QuickActionCard({ to, label, description, icon: Icon }: QuickActionCardProps) {
   return (
     <Link

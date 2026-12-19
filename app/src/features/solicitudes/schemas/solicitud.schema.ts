@@ -1,5 +1,7 @@
+// Esquema de validación y transformación del formulario público de solicitud de acceso.
 import { z } from 'zod'
 
+/** Perfiles institucionales disponibles para el solicitante. */
 export const PERFILES_SOLICITADOS = [
   { value: 'ADMINISTRACION', label: 'Administración institucional' },
   { value: 'SECRETARIA', label: 'Secretaría' },
@@ -9,6 +11,10 @@ export const PERFILES_SOLICITADOS = [
 
 const PERFIL_VALUES = PERFILES_SOLICITADOS.map((p) => p.value) as [string, ...string[]]
 
+/**
+ * Validación del formulario. Incluye el honeypot `empresa` (debe quedar vacío)
+ * y `captcha_token` opcional (solo se envía si Turnstile está configurado).
+ */
 export const solicitudAccesoSchema = z.object({
   institucion_nombre: z
     .string()
@@ -42,10 +48,13 @@ export const solicitudAccesoSchema = z.object({
     .boolean()
     .refine((v) => v === true, 'Necesitamos tu consentimiento para tratar los datos'),
   empresa: z.string().max(200).optional().or(z.literal('')),
+  captcha_token: z.string().trim().max(4096).optional().or(z.literal('')),
 })
 
+/** Valores del formulario tal como los maneja React Hook Form. */
 export type SolicitudAccesoFormValues = z.infer<typeof solicitudAccesoSchema>
 
+/** Cuerpo normalizado que se envía a la API pública. */
 export interface SolicitudAccesoPayload {
   institucion_nombre: string
   persona_contacto: string
@@ -56,8 +65,10 @@ export interface SolicitudAccesoPayload {
   mensaje: string | null
   consentimiento: true
   empresa: string
+  captcha_token: string | null
 }
 
+/** Convierte los valores del formulario al payload: recorta textos y normaliza opcionales vacíos a null. */
 export function toSolicitudPayload(values: SolicitudAccesoFormValues): SolicitudAccesoPayload {
   const cantidad = values.cantidad_usuarios_estimada?.trim()
   return {
@@ -70,5 +81,6 @@ export function toSolicitudPayload(values: SolicitudAccesoFormValues): Solicitud
     mensaje: values.mensaje?.trim() || null,
     consentimiento: true,
     empresa: values.empresa ?? '',
+    captcha_token: values.captcha_token?.trim() || null,
   }
 }

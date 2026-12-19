@@ -1,3 +1,9 @@
+/**
+ * Cliente único de Supabase Auth (singleton).
+ *
+ * Persiste la sesión y auto-refresca el token; el backend valida este JWT
+ * directamente vía `Authorization: Bearer`.
+ */
 import { createClient } from '@supabase/supabase-js'
 
 const url = (import.meta.env.VITE_SUPABASE_URL ?? '').replace(/\/$/, '')

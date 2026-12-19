@@ -1,100 +1,161 @@
+// Página pública /terminos.
+// La redacción debe mantenerse sincronizada con student-module/src/content/legal.ts (misma versión y fecha de vigencia: v1.1, 8 de diciembre de 2026).
 import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/common/Button'
+import { CONTACTO_EMAIL } from '@/lib/contacto'
+
+// Correo de contacto con fallback si VITE_CONTACTO_EMAIL no está definido.
+const CONTACTO = CONTACTO_EMAIL || 'privacidad@voxia.com.py'
 
 const SECTIONS = [
   {
-    id: 'aceptacion',
-    title: '1. Aceptación y definiciones',
+    id: 'objeto',
+    title: '1. Objeto y aceptación',
     body: [
-      'Al acceder o utilizar el servicio, aceptas estos términos y condiciones. Si representas a una institución, declaras contar con autorización para aceptarlos en su nombre.',
-      'Por "servicio" se entiende Voxia, la plataforma de gestión documental y asistencia por voz y texto con recuperación de información sobre documentación institucional (RAG). Por "usuario" se entiende toda persona con una cuenta autenticada.',
-      'El acceso al servicio no es público: la habilitación de una cuenta y la asignación de su perfil son decisiones de la institución contratante.',
+      'Los presentes Términos y Condiciones regulan el acceso y uso de Voxia, plataforma de gestión documental y asistencia académica por voz y texto basada en recuperación de información (RAG).',
+      'El servicio es prestado por Fabian Fleitas, RUC 5547344-0, con domicilio en Asunción, República del Paraguay. Voxia es el nombre comercial de la plataforma.',
+      'Al acceder o utilizar el servicio, el usuario declara haber leído, comprendido y aceptado estos Términos y Condiciones, así como la Política de Privacidad, que forma parte integrante de este documento. Si el usuario actúa en representación de una institución, declara contar con autorización suficiente para aceptarlos en su nombre.',
+      'Si no está de acuerdo con estas condiciones, debe abstenerse de utilizar el servicio.',
     ],
   },
   {
-    id: 'uso',
-    title: '2. Uso del servicio',
+    id: 'definiciones',
+    title: '2. Definiciones',
     body: [
-      'El servicio está destinado a uso institucional legítimo: gestión de documentos, consultas del asistente y análisis de métricas. No está permitido:',
+      'Servicio: la plataforma Voxia, sus módulos web, APIs, paneles administrativos y funcionalidades de voz y texto.',
+      'Institución: la persona jurídica que contrata o utiliza el servicio para su comunidad educativa.',
+      'Usuario: toda persona con una cuenta habilitada, incluidos administradores, personal de secretaría y estudiantes.',
+      'Contenido institucional: documentos, reglamentos, procedimientos, datos y demás materiales que la institución carga o pone a disposición del servicio.',
+      'Respuesta generada: el texto o audio producido automáticamente por el sistema a partir de la consulta del usuario y del contenido institucional recuperado.',
     ],
-    list: [
-      '- Utilizar el servicio para fines ilícitos o contrarios a la normativa aplicable.',
-      '- Intentar acceder a documentos, conversaciones o datos de otra institución.',
-      '- Subir contenidos que infrinjan derechos de terceros o contengan información personal sensible sin la debida autorización.',
-      '- Realizar pruebas automatizadas, extracción masiva de datos o uso que degrade la disponibilidad del servicio.',
+  },
+  {
+    id: 'servicio',
+    title: '3. Descripción del servicio',
+    body: [
+      'Voxia permite consultar información institucional mediante preguntas escritas o por voz, recuperar fragmentos de documentos y generar respuestas con indicación de fuentes. También ofrece historial de conversaciones, métricas, auditoría, gestión documental y derivación a secretaría.',
+      'Las respuestas se generan de forma automática y pueden contener errores, omisiones o interpretaciones imprecisas. No constituyen asesoramiento legal, académico, médico ni de ninguna otra profesión regulada, y no reemplazan la información oficial ni la atención humana cuando esta resulte necesaria.',
+      'El servicio se presta sobre una base institucional. No existe registro público: la habilitación de cuentas y la asignación de perfiles son decisiones de la institución contratante.',
     ],
   },
   {
     id: 'cuentas',
-    title: '3. Cuentas y membresías',
+    title: '4. Cuentas, acceso y membresías',
     body: [
-      'El acceso se gestiona mediante autenticación segura (Supabase Auth). Cada usuario pertenece a una institución y tiene un tipo de miembro (administrador, secretaría o estudiante) que determina los permisos disponibles.',
-      'Los datos de una institución están aislados del resto (aislamiento por institución). Ningún usuario puede acceder a información de otra institución, incluyendo los administradores de plataforma, salvo en los supuestos expresamente previstos.',
-      'Eres responsable de mantener la confidencialidad de tus credenciales y de la actividad realizada con tu cuenta.',
+      'El acceso se gestiona mediante autenticación segura. Cada usuario pertenece a una institución y tiene un tipo de miembro (administrador, secretaría o estudiante) que determina los permisos disponibles.',
+      'La información de una institución está aislada del resto. Ningún usuario puede acceder a documentos, conversaciones o datos de otra institución, salvo en los supuestos expresamente previstos y autorizados.',
+      'El usuario es responsable de mantener la confidencialidad de sus credenciales y de toda la actividad realizada con su cuenta. Debe notificar de inmediato cualquier uso no autorizado o sospecha de compromiso.',
+      'La institución es responsable de alta, baja y modificación de sus usuarios, así como de verificar que mantengan la condición que justifica su acceso.',
     ],
   },
   {
-    id: 'privacidad',
-    title: '4. Privacidad y protección de datos',
+    id: 'uso',
+    title: '5. Uso permitido',
     body: [
-      'El servicio procesa únicamente los datos necesarios para su funcionamiento: documentos cargados, consultas y respuestas del asistente, métricas de uso y datos básicos de la cuenta.',
-      'Las consultas y documentos se tratan como información institucional. No se comparten entre instituciones ni se utilizan para otros fines distintos de la prestación del servicio.',
-      'Cuando el contenido incluye datos personales, la institución es responsable de contar con la base de legitimación correspondiente. El servicio anonimiza la información de identificación personal antes de enviar las consultas a servicios de IA externos.',
-      'El servicio se presta sobre una base institucional. No se ofrece un registro público: la habilitación de cada cuenta y la asignación de su perfil son decisiones de la institución contratante.',
+      'El servicio debe utilizarse exclusivamente para fines institucionales legítimos y de conformidad con la legislación vigente. En particular, el usuario se compromete a:',
+    ],
+    list: [
+      '- Proporcionar información veraz y actualizada cuando sea requerida.',
+      '- Utilizar el sistema de forma responsable y de buena fe.',
+      '- Mantener la confidencialidad de sus credenciales de acceso.',
+      '- Respetar los derechos de terceros y la normativa aplicable.',
+      '- Utilizar el contenido institucional solo dentro del alcance autorizado por su institución.',
+      '- Informar a la institución o a Voxia sobre errores, incidentes o respuestas que puedan resultar riesgosas.',
     ],
   },
   {
-    id: 'precios',
-    title: '5. Precios y condiciones comerciales',
-    body: [
-      'El sitio publica importes anuales de referencia por tramo de límite de usuarios, así como los cargos correspondientes a la implementación inicial y a las integraciones institucionales. Dichos importes se presentan a efectos informativos y no constituyen una oferta ni precios de mercado firmes.',
-      'El precio aplicable a cada institución se determina en función del alcance contratado, las integraciones requeridas y el consumo de servicios de inteligencia artificial, y se formaliza antes de habilitar el acceso al servicio.',
-      'La publicación de importes en el sitio no implica obligación de facturación por parte del solicitante ni genera derecho de servicio sin laFormalización de las condiciones acordadas.',
-    ],
-  },
-  {
-    id: 'pagos',
-    title: '6. Pagos y suscripciones',
-    body: [
-      'Los planes de suscripción se facturan a través del proveedor de pagos (Stripe). El procesamiento de pagos se rige por los términos del proveedor.',
-      'La cancelación o reactivación de una suscripción se realiza desde el portal de pago institucional. La vigencia del plan se mantiene según el periodo contratado.',
-      'El incumplimiento de pago puede limitar el acceso hasta regularizar la situación.',
+    id: 'prohibiciones',
+    title: '6. Usos prohibidos',
+    body: ['Queda prohibido al usuario:'],
+    list: [
+      '- Utilizar el servicio con fines ilícitos o contrarios al ordenamiento jurídico.',
+      '- Acceder o intentar acceder sin autorización a información, cuentas, servicios o funcionalidades restringidas.',
+      '- Acceder a datos de otra institución o eludir el aislamiento institucional.',
+      '- Alterar, destruir, dañar o afectar el funcionamiento del sistema.',
+      '- Introducir software malicioso, virus o cualquier mecanismo destinado a comprometer la seguridad.',
+      '- Suplantar la identidad de otras personas o compartir credenciales de uso personal.',
+      '- Cargar documentos que infrinjan derechos de terceros o que contengan datos personales sensibles sin la debida autorización.',
+      '- Realizar pruebas automatizadas, extracción masiva de datos o usos que degraden la disponibilidad del servicio.',
+      '- Utilizar el servicio para actividades fraudulentas o que vulneren derechos de terceros.',
     ],
   },
   {
     id: 'propiedad',
-    title: '7. Propiedad intelectual',
+    title: '7. Contenido institucional y propiedad intelectual',
     body: [
-      'La plataforma, su diseño y su código son propiedad del titular del servicio o de sus licenciantes.',
-      'Los documentos cargados por una institución siguen siendo de su titularidad. Al cargarlos, otorgas una licencia limitada para su procesamiento técnico dentro del servicio.',
+      'Los documentos y demás contenidos cargados por una institución siguen siendo de su exclusiva titularidad. Al cargarlos, la institución otorga a Voxia una licencia limitada, no exclusiva y revocable para almacenarlos, indexarlos, procesarlos técnicamente y ponerlos a disposición de sus usuarios dentro del servicio.',
+      'La institución declara y garantiza que cuenta con los derechos y autorizaciones necesarios para cargar ese contenido y para permitir su tratamiento conforme a estos Términos y a la Política de Privacidad.',
+      'El software, el código fuente, la arquitectura, las interfaces, los diseños, la documentación técnica, las marcas y los demás componentes de Voxia son propiedad de Voxia o de sus licenciantes y están protegidos por la legislación sobre propiedad intelectual.',
+      'El uso del servicio no implica cesión de derechos de propiedad intelectual sobre ninguno de sus componentes, salvo autorización expresa y por escrito.',
+    ],
+  },
+  {
+    id: 'privacidad',
+    title: '8. Protección de datos personales',
+    body: [
+      'El tratamiento de datos personales se rige por la Política de Privacidad de Voxia, disponible en /privacidad, y por la Ley N.º 7593/2025 «De Protección de Datos Personales».',
+      'La institución es responsable de los datos de su comunidad y de los documentos que carga, así como de contar con la base legal correspondiente. Voxia actúa como encargada respecto de esos datos y como responsable respecto de la información de cuenta de administradores, prospectos, facturación y seguridad.',
+      'El envío de audio a proveedores externos requiere consentimiento previo y específico del usuario, quien puede rechazarlo y continuar utilizando el asistente por texto.',
+      'Las consultas se anonimizan antes de enviarse a proveedores externos de inteligencia artificial cuando la política de privacidad está activa. Los datos no se utilizan para entrenar modelos.',
+    ],
+  },
+  {
+    id: 'disponibilidad',
+    title: '9. Disponibilidad, mantenimiento y suspensión',
+    body: [
+      'El servicio puede experimentar interrupciones temporales por mantenimiento, actualizaciones, pruebas, fallas técnicas o causas ajenas al control de Voxia. Salvo acuerdo expreso en contrario, no se garantiza disponibilidad permanente ni continuidad ininterrumpida.',
+      'Voxia puede suspender o restringir el acceso, total o parcialmente, cuando detecte acciones que comprometan la seguridad, integridad, disponibilidad o correcto funcionamiento del servicio, cuando exista un incumplimiento de estos Términos o cuando se encuentre pendiente el pago de la suscripción.',
+      'Cuando sea posible, la suspensión se comunicará con antelación razonable y se restablecerá el acceso una vez superada la causa.',
+    ],
+  },
+  {
+    id: 'pagos',
+    title: '10. Planes, precios, pagos y suscripciones',
+    body: [
+      'Los importes publicados en el sitio son valores de referencia por tramo de usuarios e incluyen, cuando se indica, la implementación inicial y las integraciones institucionales. No constituyen una oferta firme ni precios de mercado definitivos.',
+      'El precio aplicable se determina según el alcance contratado, las integraciones requeridas y el consumo de servicios de inteligencia artificial, y se formaliza antes de habilitar el acceso.',
+      'Los pagos y suscripciones se procesan a través del proveedor de pagos Stripe, cuyos términos también resultan aplicables. La cancelación o reactivación se realiza desde el portal de pago institucional y la vigencia se mantiene según el periodo contratado.',
+      'El incumplimiento de pago puede limitar el acceso hasta regularizar la situación, sin perjuicio de las acciones que correspondan.',
     ],
   },
   {
     id: 'responsabilidad',
-    title: '8. Limitación de responsabilidad',
+    title: '11. Limitación de responsabilidad',
     body: [
-      'El asistente genera respuestas automáticas a partir de la información cargada y de modelos de lenguaje. Las respuestas pueden contener errores y no constituyen asesoramiento profesional.',
-      'El servicio se presta "tal cual". No se garantiza disponibilidad ininterrumpida ni la exactitud de las respuestas generadas.',
-      'En la medida permitida por la ley, el proveedor no será responsable por daños indirectos derivados del uso del servicio.',
+      'El servicio se presta «tal cual» y «según disponibilidad». Voxia no garantiza que el sistema esté libre de errores, que las respuestas sean completas o exactas, ni que resulte adecuado para un uso distinto del informado.',
+      'La institución y los usuarios son responsables de validar la información antes de tomar decisiones basadas en las respuestas del asistente, especialmente cuando involucren derechos, plazos o trámites académicos.',
+      'En la medida permitida por la ley, Voxia no será responsable por daños indirectos, lucro cesante, pérdida de datos derivada de un uso indebido o decisiones adoptadas exclusivamente a partir de una respuesta generada.',
+      'Nada en estos Términos limita responsabilidades que no puedan limitarse conforme a la legislación aplicable.',
     ],
   },
   {
     id: 'modificaciones',
-    title: '9. Modificaciones de los términos',
+    title: '12. Modificaciones',
     body: [
-      'Estos términos pueden actualizarse para reflejar cambios del servicio o requisitos normativos. La versión vigente se publicará en esta página junto con su fecha de actualización.',
-      'El uso continuado del servicio tras una actualización implica la aceptación de los nuevos términos.',
+      'Voxia puede modificar estos Términos para reflejar cambios funcionales, tecnológicos o normativos. La versión vigente se publica en esta página con su fecha de actualización.',
+      'Los cambios sustanciales se comunicarán dentro del sistema o por el canal institucional acordado. El uso continuado del servicio después de una actualización implica la aceptación de la nueva versión.',
+    ],
+  },
+  {
+    id: 'legislacion',
+    title: '13. Legislación aplicable y jurisdicción',
+    body: [
+      'Estos Términos se interpretan y rigen conforme a la legislación de la República del Paraguay, en particular la normativa sobre protección de datos personales, comercio electrónico, firma electrónica, propiedad intelectual y demás disposiciones aplicables.',
+      'Cualquier controversia se someterá a los tribunales competentes de la ciudad de Asunción, sin perjuicio de los derechos que asistan a los consumidores o usuarios conforme a la ley.',
     ],
   },
   {
     id: 'contacto',
-    title: '10. Contacto',
+    title: '14. Contacto',
     body: [
-      'Para consultas sobre estos términos, la privacidad o los datos, contacta con el responsable del servicio a través del canal que tu institución haya acordado al habilitar el acceso.',
+      `Para consultas sobre estos Términos, sobre la privacidad o sobre el funcionamiento del servicio, escribí a ${CONTACTO}.`,
+      'Titular del servicio: Fabian Fleitas · RUC 5547344-0 · Asunción, República del Paraguay.',
+      'Para asuntos operativos de una institución, el canal principal es el administrador o referente designado por esa institución.',
     ],
   },
 ]
 
+/** Renderiza los términos y condiciones por secciones; no modificar los textos sin actualizar student-module. */
 export function TermsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-surface-canvas">
@@ -117,7 +178,7 @@ export function TermsPage() {
             Términos y condiciones
           </h1>
           <p className="mt-2 text-sm text-text-secondary">
-            Última actualización: 4 de octubre de 2026
+            Versión 1.1 · Última actualización: 8 de diciembre de 2026
           </p>
         </section>
 
@@ -143,12 +204,15 @@ export function TermsPage() {
           </section>
         ))}
 
-        <p className="mt-8 text-xs text-text-secondary">
-          Este documento es un borrador genérico pendiente de revisión legal y no constituye
-          asesoría jurídica.
-        </p>
-
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button
+            variant="secondary"
+            size="md"
+            className="border-line-default bg-surface-raised text-text-primary hover:bg-surface-sunken"
+            onClick={() => (window.location.href = '/privacidad')}
+          >
+            Ver política de privacidad
+          </Button>
           <Button
             variant="secondary"
             size="md"

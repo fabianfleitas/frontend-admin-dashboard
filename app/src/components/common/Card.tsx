@@ -1,8 +1,11 @@
 import { type HTMLAttributes, forwardRef } from 'react'
 import { cn } from '@/lib/utils'
 
+// Contenedor visual base con borde, superficie y sombra.
+
 interface CardProps extends HTMLAttributes<HTMLDivElement> {}
 
+/** Tarjeta genérica que permite extender clases y atributos del `div` raíz. */
 export const Card = forwardRef<HTMLDivElement, CardProps>(({ className, ...props }, ref) => {
   return (
     <div

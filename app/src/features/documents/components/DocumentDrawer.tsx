@@ -1,3 +1,7 @@
+/**
+ * Drawer de detalle de documento: información general, timeline de versiones,
+ * auditoría y acciones de reindexar, descargar, subir versión y desactivar.
+ */
 import { useRef, useState } from 'react'
 import { RefreshCw, Trash2, Upload, Download, AlertTriangle } from 'lucide-react'
 import { Drawer } from '@/components/common/Drawer'
@@ -23,6 +27,7 @@ interface DocumentDrawerProps {
   onClose: () => void
 }
 
+/** Panel lateral del documento seleccionado; `documentoId` null lo mantiene cerrado. */
 export function DocumentDrawer({ documentoId, onClose }: DocumentDrawerProps) {
   const { data, isLoading, isError, error, refetch } = useDocument(documentoId)
   const { getName } = useCategoriesLookup()
@@ -34,6 +39,7 @@ export function DocumentDrawer({ documentoId, onClose }: DocumentDrawerProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [confirmDeactivate, setConfirmDeactivate] = useState(false)
 
+  // Valida tamaño en cliente antes de subir la nueva versión; limita a 25 MB.
   async function handleVersionFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file || !documentoId) return
@@ -54,6 +60,7 @@ export function DocumentDrawer({ documentoId, onClose }: DocumentDrawerProps) {
     }
   }
 
+  // Reindexación puntual del documento mediante POST /api/admin/reindex con documento_id.
   async function handleReindex() {
     if (!documentoId) return
     try {
@@ -88,6 +95,7 @@ export function DocumentDrawer({ documentoId, onClose }: DocumentDrawerProps) {
   async function handleDownload() {
     if (!documentoId) return
     try {
+      // El endpoint devuelve un Blob; se dispara la descarga con un enlace temporal.
       const blob = await downloadDocument(documentoId)
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -177,6 +185,7 @@ export function DocumentDrawer({ documentoId, onClose }: DocumentDrawerProps) {
               <dt className="text-muted-foreground">Estado</dt>
               <dd>
                 <DocumentStatusBadge
+                  // El estado visible corresponde a la versión activa, no al documento.
                   status={data.versiones.find((v) => v.es_version_activa)?.status ?? null}
                   activo={data.activo}
                 />

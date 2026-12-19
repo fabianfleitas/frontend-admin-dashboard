@@ -1,3 +1,4 @@
+/** Botones de feedback rápido del playground: útil = 5, no útil = 1. */
 import { useState } from 'react'
 import { ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useChatFeedback } from '../hooks/useChatFeedback'
@@ -16,6 +17,7 @@ export function FeedbackButtons({ messageId, auditId, disabled }: FeedbackButton
   const [selected, setSelected] = useState<'up' | 'down' | null>(null)
 
   async function send(rating: 5 | 1, kind: 'up' | 'down') {
+    // Bloquea botones mientras se envía; en error se revierte la selección.
     setSelected(kind)
     const input: ChatFeedbackIn = {
       message_id: messageId,

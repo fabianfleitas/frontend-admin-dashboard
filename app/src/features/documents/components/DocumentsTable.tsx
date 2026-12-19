@@ -1,3 +1,4 @@
+/** Tabla de documentos con filtrado en cliente por texto, categoría y estado. */
 import { Eye } from 'lucide-react'
 import { Skeleton } from '@/components/feedback/Skeleton'
 import { formatDate } from '@/lib/utils'
@@ -19,6 +20,10 @@ interface FilterState {
   category?: string
 }
 
+/**
+ * Filtra localmente la página de documentos recibida del backend.
+ * El estado INACTIVE se evalúa con `activo`; el resto, con el estado de la versión activa.
+ */
 function filterDocuments(documents: DocumentOut[], filters: FilterState): DocumentOut[] {
   return documents.filter((doc) => {
     if (filters.search) {
@@ -48,6 +53,7 @@ interface DocumentsTableWithFiltersProps extends DocumentsTableProps {
   filters: FilterState
 }
 
+/** Renderiza la tabla con estados de carga, vacío y selección de fila. */
 export function DocumentsTable({
   documents,
   loading = false,
@@ -116,6 +122,7 @@ export function DocumentsTable({
                   {doc.categoria_id ? (categoryNames?.get(doc.categoria_id)?.nombre ?? `#${doc.categoria_id}`) : '—'}
                 </td>
                 <td className="px-4 py-3">
+                  {/* badge combinado: inactivo tiene prioridad sobre el estado de versión */}
                   <DocumentStatusBadge
                     status={activeVersion?.status ?? null}
                     activo={doc.activo}

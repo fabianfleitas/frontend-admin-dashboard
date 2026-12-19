@@ -1,3 +1,4 @@
+/** Tarjeta de KPI reutilizable con icono, estado de carga y tono opcional. */
 import { type LucideIcon } from 'lucide-react'
 import { Card } from '@/components/common/Card'
 import { Skeleton } from '@/components/feedback/Skeleton'
@@ -12,6 +13,7 @@ interface MetricCardProps {
   loading?: boolean
 }
 
+/** Muestra etiqueta, valor formateado (o skeleton) e icono. */
 export function MetricCard({
   label,
   value,

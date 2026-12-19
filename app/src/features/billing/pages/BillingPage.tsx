@@ -26,6 +26,10 @@ import { formatEstadoSuscripcion, formatIntervalo, formatStripeStatus } from '..
 import { CreditCard, Trash2, RefreshCcw, ExternalLink, Zap, Repeat, Download } from 'lucide-react'
 import { exportCsv } from '@/lib/download'
 
+/**
+ * Página de facturación institucional: plan y suscripción actuales, estado en Stripe,
+ * acciones (checkout, portal, cancelar/reactivar, sincronizar y cambiar plan) e historial de pagos.
+ */
 export function BillingPage() {
   const [cancelOpen, setCancelOpen] = useState(false)
   const [changeOpen, setChangeOpen] = useState(false)
@@ -42,6 +46,7 @@ export function BillingPage() {
   const stripeSub = useStripeSubscription()
   const stripeHistory = useSubscriptionHistory({ limit: 20, offset: historyOffset })
 
+  // Feedback tras la redirección de vuelta desde Stripe (?stripe=success|cancelled); se limpia el query.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const stripeStatus = params.get('stripe')
@@ -96,6 +101,7 @@ export function BillingPage() {
   }
 
   const handleCancel = () => {
+    // La cancelación se programa para el fin del período; no corta el acceso de inmediato.
     cancelSub.mutate({ cancel_at_period_end: true }, { onSuccess: () => setCancelOpen(false) })
   }
 
@@ -117,6 +123,7 @@ export function BillingPage() {
         onSuccess: () => {
           setChangeOpen(false)
           setSelectedPlanId('')
+          // El cambio de plan no invalida por sí mismo: se refrescan plan y suscripción explícitamente.
           toast.success('Plan actualizado', 'La suscripción fue cambiada al plan seleccionado.')
           void planQuery.refetch()
           void subQuery.refetch()
@@ -126,6 +133,7 @@ export function BillingPage() {
     )
   }
 
+  // Solo se ofrecen planes distintos al vigente.
   const changeOptions = (plansQuery.data ?? [])
     .filter((p) => p.id !== plan?.id)
     .map((p) => ({ value: String(p.id), label: `${p.nombre} — ${p.precio ?? '—'} ${p.moneda ?? ''}` }))
@@ -205,6 +213,7 @@ export function BillingPage() {
               <Button onClick={() => setCancelOpen(true)} disabled={cancelSub.isPending || !stripeSubscription} variant="danger" className="gap-2">
                 <Trash2 size={14} /> Cancelar suscripción
               </Button>
+              {/* Reactivar solo aplica cuando hay una cancelación programada al final del período. */}
               {stripeSubscription?.cancel_at_period_end && (
                 <Button onClick={handleReactivate} disabled={reactivate.isPending} variant="secondary" className="gap-2">
                   <RefreshCcw size={14} /> Reactivar

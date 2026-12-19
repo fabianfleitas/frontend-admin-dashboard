@@ -19,6 +19,7 @@ export function useValidSession() {
       return
     }
 
+    // Guardia de montaje para evitar setState tras desmontar durante la promesa.
     let mounted = true
     setSessionChecked(false)
 

@@ -1,3 +1,4 @@
+// Sección de funcionalidades verificables del producto.
 import { Mic, Files, ShieldCheck, UserRoundCheck, BarChart3, FileSearch } from 'lucide-react'
 import { Reveal, RevealGroup, RevealItem } from './Reveal'
 
@@ -26,7 +27,7 @@ const FEATURES: Feature[] = [
   {
     icon: Files,
     title: 'Base de conocimiento versionada',
-    benefit: 'Tus documentos PDF, indexados y con historial de versiones.',
+    benefit: 'PDFs indexados, categorizados y con historial de versiones.',
     detail:
       'Subís los PDFs, el sistema los procesa, los indexa y los categoriza. Podés cargar nuevas versiones, reindexar y desactivar los que ya no apliquen.',
   },
@@ -53,6 +54,7 @@ const FEATURES: Feature[] = [
   },
 ]
 
+/** Rejilla de funcionalidades con detalle desplegable por tarjeta. */
 export function FeaturesSection() {
   return (
     <section id="features" className="border-b border-line-subtle bg-surface-raised">
@@ -78,7 +80,12 @@ export function FeaturesSection() {
               </span>
               <h3 className="mt-4 text-base font-semibold text-text-primary">{f.title}</h3>
               <p className="mt-2 text-sm font-medium text-brand-primary">{f.benefit}</p>
-              <p className="mt-2 text-sm text-text-secondary">{f.detail}</p>
+              <details className="mt-3 border-t border-line-subtle pt-3">
+                <summary className="cursor-pointer text-sm font-medium text-brand-primary">
+                  Ver más
+                </summary>
+                <p className="mt-2 text-sm text-text-secondary">{f.detail}</p>
+              </details>
             </RevealItem>
           ))}
         </RevealGroup>

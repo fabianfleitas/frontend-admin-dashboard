@@ -1,17 +1,27 @@
+/**
+ * Endpoints de conversaciones.
+ * Escritura/consulta institucional: `/api/admin/conversations` (guard staff,
+ * aislamiento por institución). Ojo con los slashes: `/api/conversations/` lo
+ * lleva y `/api/conversations/{id}` no.
+ */
 import { http } from '@/lib/http'
-import type { ConversationDetailOut, ConversationSummaryOut } from '../types'
+import type {
+  AdminConversationDetailOut,
+  AdminConversationSummaryOut,
+  ConversationDetailOut,
+} from '../types'
 import type { PaginatedResponse } from '@/types/pagination'
-import type { MessageOut } from '@/features/chat/types'
 
-export interface ListConversationsParams {
+/** Filtros del listado institucional; `includeHidden` mapea a `include_hidden`. */
+export interface ListAdminConversationsParams {
   includeHidden?: boolean
   limit?: number
   offset?: number
 }
 
-// Nota: '/api/conversations/' REQUIERE trailing slash (OpenAPI).
-export function listConversations(params: ListConversationsParams = {}) {
-  return http.get<PaginatedResponse<ConversationSummaryOut>>('/api/conversations/', {
+/** `GET /api/admin/conversations`: listado paginado de la institución (ADMIN|SECRETARIA). */
+export function listAdminConversations(params: ListAdminConversationsParams = {}) {
+  return http.get<PaginatedResponse<AdminConversationSummaryOut>>('/api/admin/conversations', {
     query: {
       include_hidden: params.includeHidden,
       limit: params.limit,
@@ -20,18 +30,19 @@ export function listConversations(params: ListConversationsParams = {}) {
   })
 }
 
+/** `GET /api/admin/conversations/{id}`: detalle con mensajes y fuentes (404 si es de otra institución). */
+export function getAdminConversation(conversationId: number) {
+  return http.get<AdminConversationDetailOut>(
+    `/api/admin/conversations/${conversationId}`,
+  )
+}
+
+/** `POST /api/conversations/` (con slash final): crea una conversación para el usuario actual. */
 export function createConversation() {
   return http.post<ConversationDetailOut>('/api/conversations/')
 }
 
-export function getConversation(conversationId: number) {
-  return http.get<ConversationDetailOut>(`/api/conversations/${conversationId}`)
-}
-
-export function getConversationMessages(conversationId: number) {
-  return http.get<MessageOut[]>(`/api/conversations/${conversationId}/messages`)
-}
-
+/** `DELETE /api/conversations/{id}`: oculta la conversación para el listado por defecto. */
 export function hideConversation(conversationId: number) {
-  return http.delete<ConversationSummaryOut>(`/api/conversations/${conversationId}`)
+  return http.delete(`/api/conversations/${conversationId}`)
 }

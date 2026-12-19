@@ -1,3 +1,4 @@
+/** Captura errores de render de React y muestra `ErrorState` con recarga de página. */
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { ErrorState } from '@/components/feedback/ErrorState'
 
@@ -25,6 +26,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     console.error('[ErrorBoundary] Error no capturado en render:', error, errorInfo)
   }
 
+  // No basta con limpiar el estado: se recarga para partir de un árbol limpio.
   private handleReset = () => {
     this.setState({ hasError: false, error: null })
     window.location.reload()

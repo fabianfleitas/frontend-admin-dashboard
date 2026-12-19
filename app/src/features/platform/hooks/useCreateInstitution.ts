@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { createInstitution, updateInstitution, deactivateInstitution } from '../api/platform.service'
 import type { InstitutionIn } from '../types'
 
+/** Alta de institución; invalida `['platform', 'institutions']`. */
 export function useCreateInstitution() {
   const qc = useQueryClient()
   return useMutation({
@@ -10,6 +11,7 @@ export function useCreateInstitution() {
   })
 }
 
+/** Edición de institución; invalida `['platform', 'institutions']`. */
 export function useUpdateInstitution() {
   const qc = useQueryClient()
   return useMutation({
@@ -18,6 +20,7 @@ export function useUpdateInstitution() {
   })
 }
 
+/** Desactivación (soft-delete) de institución; invalida `['platform', 'institutions']`. */
 export function useDeleteInstitution() {
   const qc = useQueryClient()
   return useMutation({

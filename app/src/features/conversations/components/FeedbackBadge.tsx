@@ -1,3 +1,4 @@
+/** Insignia de feedback: positivo si el rating es >= 4, negativo si no, o "Sin feedback". */
 import { ThumbsDown, ThumbsUp, Minus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 

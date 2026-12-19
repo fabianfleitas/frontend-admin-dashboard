@@ -1,3 +1,11 @@
+/**
+ * Rutas de la SPA.
+ *
+ * Públicas (sin `ProtectedRoute`): `/`, `/terminos`, `/privacidad`,
+ * `/solicitar-acceso`, `/login`. El resto se anida bajo `DashboardLayout` con
+ * `ProtectedRoute` y guard por ruta: `member`, `staff`, `admin` o `platform`
+ * (`tipo_miembro`/`is_platform_admin` vía `useMe`). Las páginas son `lazy`.
+ */
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
@@ -6,6 +14,7 @@ import { ProtectedRoute, type RouteGuard } from '@/components/common/ProtectedRo
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { NoMembershipPage } from '@/features/auth/pages/NoMembershipPage'
 import { TermsPage } from '@/features/landing/pages/TermsPage'
+import { PrivacyPage } from '@/features/landing/pages/PrivacyPage'
 
 const LandingPage = lazy(() =>
   import('@/features/landing/pages/LandingPage').then((m) => ({ default: m.LandingPage })),
@@ -70,6 +79,7 @@ const PlatformPage = lazy(() =>
   import('@/features/platform/pages/PlatformPage').then((m) => ({ default: m.PlatformPage })),
 )
 
+/** Fallback de Suspense mientras se carga el chunk perezoso de una página. */
 function PageLoader() {
   return (
     <div className="flex h-full min-h-[300px] flex-col items-center justify-center gap-3 py-12" role="status">
@@ -99,6 +109,10 @@ export const router = createBrowserRouter([
   {
     path: '/terminos',
     element: <TermsPage />,
+  },
+  {
+    path: '/privacidad',
+    element: <PrivacyPage />,
   },
   {
     path: '/solicitar-acceso',

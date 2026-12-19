@@ -1,3 +1,4 @@
+// Página de usuarios autorizados al panel (listado de solo lectura).
 import { useState } from 'react'
 import { RefreshCw, Lock } from 'lucide-react'
 import { Button } from '@/components/common/Button'
@@ -9,6 +10,7 @@ import { useUsers } from '../hooks/useUsers'
 
 const PAGE_SIZE = 20
 
+/** Listado paginado de usuarios con búsqueda local y aviso de gestión pendiente en backend. */
 export function UsersPage() {
   const [offset, setOffset] = useState(0)
   const [search, setSearch] = useState('')

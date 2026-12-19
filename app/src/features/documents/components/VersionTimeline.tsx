@@ -1,3 +1,4 @@
+/** Timeline vertical del historial de versiones de un documento. */
 import { History } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
 import type { DocumentVersionOut } from '../types'
@@ -14,6 +15,7 @@ const STATUS_LABELS: Record<string, string> = {
   FAILED: 'Fallida',
 }
 
+/** Ordena las versiones de mayor a menor y resalta la activa y las fallidas. */
 export function VersionTimeline({ versions }: VersionTimelineProps) {
   if (versions.length === 0) {
     return (

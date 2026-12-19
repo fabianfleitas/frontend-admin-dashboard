@@ -1,3 +1,4 @@
+/** Tarjeta con metadatos técnicos del mensaje del asistente (modelo, tokens y latencia). */
 import { Card } from '@/components/common/Card'
 import { CircleGauge, Cpu, Timer } from 'lucide-react'
 import type { MessageOut } from '../types'

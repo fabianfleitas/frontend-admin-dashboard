@@ -1,3 +1,7 @@
+/**
+ * Página principal del dashboard: KPIs globales, métricas IA,
+ * estado del sistema (readiness) y accesos rápidos según permisos.
+ */
 import {
   BarChart3,
   BookOpen,
@@ -42,6 +46,7 @@ function formatScore(value: number): string {
   return `${Math.round(value * 100)}%`
 }
 
+/** Contenedor del panel; filtra acciones rápidas según capacidades del usuario. */
 export function DashboardPage() {
   const metricsQuery = useMetrics()
   const readyQuery = useReady()
@@ -53,6 +58,7 @@ export function DashboardPage() {
   const metricsError = metricsQuery.isError
   const readyError = readyQuery.isError
 
+  // Las acciones de gestión documental/auditoría solo se muestran a personal institucional.
   const canManageDocuments = isStaff
   const quickActions = [
     { to: '/documents', label: 'Subir documento', description: 'Base de conocimiento', icon: Upload, guard: canManageDocuments },

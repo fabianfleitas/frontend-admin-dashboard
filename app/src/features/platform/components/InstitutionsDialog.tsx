@@ -27,6 +27,7 @@ interface InstitutionFormModalProps {
   editing: InstitutionOut | null
 }
 
+/** Modal de gestión de instituciones: listado, alta, edición y desactivación (soft-delete). */
 export function InstitutionsDialog({ open, onClose }: InstitutionsDialogProps) {
   const institutionsQuery = usePlatformInstitutions()
   const [formOpen, setFormOpen] = useState(false)
@@ -184,6 +185,7 @@ export function InstitutionsDialog({ open, onClose }: InstitutionsDialogProps) {
   )
 }
 
+/** Convierte el formulario a `InstitutionIn`: recorta espacios y envía `null` en campos vacíos. */
 function toInstitutionIn(values: InstitutionFormResolved): InstitutionIn {
   return {
     codigo: values.codigo?.trim() || null,
@@ -201,6 +203,7 @@ function InstitutionFormModal({ open, onClose, editing }: InstitutionFormModalPr
   const createInstitution = useCreateInstitution()
   const updateInstitution = useUpdateInstitution()
   const pending = createInstitution.isPending || updateInstitution.isPending
+  // El mismo modal sirve para alta y edición según la institución recibida.
   const isEditing = editing !== null
 
   const {

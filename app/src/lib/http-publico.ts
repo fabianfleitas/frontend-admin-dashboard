@@ -2,6 +2,7 @@
 // supabase y el auth store al chunk de entrada, que no los necesita.
 const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 
+/** Error HTTP del cliente público (deliberadamente independiente de `ApiError` de `http.ts`). */
 export class ApiError extends Error {
   status: number
   detail: unknown

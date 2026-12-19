@@ -1,3 +1,8 @@
+/**
+ * Tipos del módulo de documentos: categorías, documentos y versiones.
+ * El estado del documento es PENDING | PROCESSING | READY | FAILED; el estado
+ * INACTIVE se representa aparte con `activo === false`.
+ */
 export type DocumentStatus = 'PENDING' | 'PROCESSING' | 'READY' | 'FAILED'
 
 export interface CategoryIn {

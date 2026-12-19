@@ -1,3 +1,5 @@
+// Logotipo de marca Voxia con variantes de color, orientación y slogan opcional.
+
 interface BrandLogoProps {
   /** clases de tamaño del <img> (altura). Por defecto la versión de barra de navegación. */
   className?: string
@@ -10,6 +12,11 @@ interface BrandLogoProps {
   icon?: boolean
 }
 
+/**
+ * Renderiza el logotipo de Voxia.
+ * Selecciona el SVG según `icon` e `inverted`; el slogan solo se muestra si se
+ * proporciona `sloganClassName`.
+ */
 export function BrandLogo({
   className = 'h-8',
   sloganClassName,

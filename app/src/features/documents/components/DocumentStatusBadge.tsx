@@ -1,3 +1,7 @@
+/**
+ * Badge de estado documental.
+ * `activo === false` se muestra como Inactive sin importar el estado de la versión.
+ */
 import { StatusBadge as BaseStatusBadge } from '@/features/dashboard/components/StatusBadge'
 import type { DocumentStatus } from '../types'
 import { cn } from '@/lib/utils'
@@ -18,6 +22,7 @@ const STATUS_CONFIG: Record<
   FAILED: { label: 'Failed', tone: 'danger' },
 }
 
+/** Prioriza el estado lógico inactivo sobre el estado de procesamiento de la versión. */
 export function DocumentStatusBadge({ status, activo, className }: DocumentStatusBadgeProps) {
   if (!activo) {
     return <BaseStatusBadge label="Inactive" tone="neutral" className={cn(className)} />

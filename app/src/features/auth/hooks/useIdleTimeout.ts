@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react'
 
+/** Eventos que reinician el temporizador de inactividad. */
 export const IDLE_EVENTS = [
   'mousemove',
   'mousedown',

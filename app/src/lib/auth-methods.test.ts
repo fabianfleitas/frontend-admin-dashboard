@@ -1,3 +1,4 @@
+/** Tests del parser de flags de métodos de login. */
 import { describe, expect, it } from 'vitest'
 import { parseAuthFlag } from './auth-methods'
 

@@ -1,3 +1,4 @@
+/** Tests de la clasificación de 401 y extracción de `detail`. */
 import { describe, expect, it } from 'vitest'
 import { classifyUnauthorized, extractDetailText, SessionMissingError } from './auth-errors'
 

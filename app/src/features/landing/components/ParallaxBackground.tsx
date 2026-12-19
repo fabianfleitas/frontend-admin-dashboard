@@ -1,3 +1,4 @@
+// Fondo decorativo con desplazamiento parallax ligado al scroll del contenedor objetivo.
 import type { RefObject } from 'react'
 import { useReducedMotion, useScroll, useTransform } from 'motion/react'
 import * as m from 'motion/react-m'
@@ -6,8 +7,10 @@ interface ParallaxBackgroundProps {
   targetRef: RefObject<HTMLElement | null>
 }
 
+/** Desplaza el fondo un 10 % mientras el objetivo sale de pantalla; respeta movimiento reducido. */
 export function ParallaxBackground({ targetRef }: ParallaxBackgroundProps) {
   const shouldReduceMotion = useReducedMotion()
+  // Progreso 0→1 entre el inicio y el fin de la salida del elemento objetivo.
   const { scrollYProgress } = useScroll({
     target: targetRef,
     offset: ['start start', 'end start'],

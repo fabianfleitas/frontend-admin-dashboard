@@ -1,3 +1,4 @@
+/** Tabla de auditoría con búsqueda local y resaltado de la fila seleccionada. */
 import { cn } from '@/lib/utils'
 import { formatDate } from '@/lib/utils'
 import { Skeleton } from '@/components/feedback/Skeleton'
@@ -13,14 +14,28 @@ interface AuditTableProps {
   search?: string
 }
 
+/** Búsqueda en cliente sobre campos visibles e identificadores del registro. */
 function matchSearch(log: AuditLogOut, q: string): boolean {
   return (
     log.id.toLowerCase().includes(q) ||
     (log.mensaje_id !== null && String(log.mensaje_id).includes(q)) ||
+    (log.accion ?? '').toLowerCase().includes(q) ||
+    (log.entidad ?? '').toLowerCase().includes(q) ||
+    (log.entidad_id ?? '').toLowerCase().includes(q) ||
+    (log.actor_email ?? '').toLowerCase().includes(q) ||
+    (log.actor_nombre ?? '').toLowerCase().includes(q) ||
+    (log.external_auth_id ?? '').toLowerCase().includes(q) ||
     (log.observaciones ?? '').toLowerCase().includes(q)
   )
 }
 
+/** Columna Mensaje/Acción: prioriza el mensaje de IA y cae a la acción de gestión. */
+function actionLabel(log: AuditLogOut): string {
+  if (log.mensaje_id !== null) return `#${log.mensaje_id}`
+  return log.accion ?? 'Gestión'
+}
+
+/** Umbrales de color de scores: >= 0.85 éxito, >= 0.6 advertencia, resto peligro. */
 function scoreTone(value: number | null): 'success' | 'warning' | 'danger' | 'neutral' {
   if (value === null) return 'neutral'
   if (value >= 0.85) return 'success'
@@ -35,6 +50,7 @@ const TONE_CLASSES: Record<'success' | 'warning' | 'danger' | 'neutral', string>
   neutral: 'text-muted-foreground',
 }
 
+/** Renderiza la tabla con skeletons, estado vacío y soporte de búsqueda. */
 export function AuditTable({
   logs,
   loading = false,
@@ -73,7 +89,9 @@ export function AuditTable({
         <thead className="border-b bg-muted/30 text-left text-xs uppercase tracking-wide text-muted-foreground">
           <tr>
             <th className="px-4 py-3 font-medium">ID</th>
-            <th className="px-4 py-3 font-medium">Mensaje</th>
+            <th className="px-4 py-3 font-medium">Mensaje / Acción</th>
+            <th className="px-4 py-3 font-medium">Entidad</th>
+            <th className="px-4 py-3 font-medium">Actor</th>
             <th className="px-4 py-3 font-medium">Fidelidad</th>
             <th className="px-4 py-3 font-medium">Relevancia</th>
             <th className="px-4 py-3 font-medium">Contexto</th>
@@ -96,7 +114,20 @@ export function AuditTable({
                   {log.id.slice(0, 8)}…
                 </td>
                 <td className="px-4 py-3 font-mono text-xs text-foreground">
-                  {log.mensaje_id !== null ? `#${log.mensaje_id}` : 'Gestión'}
+                  {actionLabel(log)}
+                </td>
+                <td className="px-4 py-3 text-xs text-muted-foreground">
+                  {log.entidad ? (
+                    <>
+                      {log.entidad}
+                      {log.entidad_id ? ` #${log.entidad_id}` : ''}
+                    </>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+                <td className="px-4 py-3 text-xs text-muted-foreground">
+                  {log.actor_email ?? log.actor_nombre ?? log.external_auth_id ?? '—'}
                 </td>
                 <td className={cn('px-4 py-3 font-medium', TONE_CLASSES[scoreTone(log.score_fidelidad)])}>
                   {log.score_fidelidad !== null ? `${Math.round(log.score_fidelidad * 100)}%` : '—'}

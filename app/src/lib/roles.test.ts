@@ -1,3 +1,4 @@
+/** Tests de los helpers de permisos basados en `tipo_miembro`/`is_platform_admin`. */
 import { describe, expect, it } from 'vitest'
 import {
   hasInstitutionMembership,
@@ -8,6 +9,7 @@ import {
 } from './roles'
 import type { UserOut } from '@/features/users/types'
 
+/** Usuario mínimo válido con `role` legacy y sin membresía por defecto. */
 function makeUser(overrides: Partial<UserOut> = {}): UserOut {
   return {
     external_auth_id: 'auth-1',

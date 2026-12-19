@@ -1,3 +1,8 @@
+/**
+ * Página de la base de conocimiento.
+ * Lista documentos con búsqueda/filtros y paginación; abre detalle por ruta
+ * /documents/:id y gestiona la carga y las categorías mediante diálogos.
+ */
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Upload, RefreshCw, BookOpen, FolderTree } from 'lucide-react'
@@ -28,6 +33,7 @@ const STATUS_OPTIONS = [
 
 type StatusFilter = DocumentStatus | 'INACTIVE' | 'ALL'
 
+/** Contenedor principal del módulo de documentos. */
 export function DocumentsPage() {
   const [offset, setOffset] = useState(0)
   const [search, setSearch] = useState('')
@@ -66,6 +72,7 @@ export function DocumentsPage() {
     navigate('/documents')
   }
 
+  // Los filtros operan sobre la página cargada; las categorías inactivas no se ofrecen aquí.
   const categoryOptions = [
     { value: 'ALL', label: 'Todas las categorías' },
     ...active.map((c) => ({ value: String(c.id), label: c.nombre })),

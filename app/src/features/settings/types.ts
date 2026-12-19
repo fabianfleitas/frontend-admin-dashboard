@@ -1,3 +1,8 @@
+/**
+ * Tipos del módulo de configuración: parámetros institucionales,
+ * SMTP y notificaciones por correo.
+ */
+/** Parámetro de configuración institucional; `editable_desde_dashboard` define si se puede modificar. */
 export interface ConfigParamOut {
   id: number
   institucion_id: number
@@ -18,6 +23,7 @@ export interface ConfigParamIn {
   descripcion?: string | null
 }
 
+/** Configuración SMTP de la institución (sin contraseña en la respuesta). */
 export interface SmtpConfigOut {
   institucion_id: number | null
   servidor: string
@@ -42,6 +48,7 @@ export interface SmtpConfigIn {
   activo: boolean
 }
 
+/** Registro de notificación enviada o programada. */
 export interface NotificationOut {
   id: number
   institucion_id: number | null

@@ -1,3 +1,4 @@
+/** Burbuja de mensaje compartida entre el playground y el detalle de conversaciones. */
 import { Bot, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { formatDate } from '@/lib/utils'

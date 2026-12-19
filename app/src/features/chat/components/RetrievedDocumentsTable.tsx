@@ -1,3 +1,4 @@
+/** Tabla de fuentes recuperadas por el RAG con página y score de similitud. */
 import { EmptyState } from '@/components/feedback/EmptyState'
 import { FileText } from 'lucide-react'
 import type { SourceOut } from '../types'

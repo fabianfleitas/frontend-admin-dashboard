@@ -5,6 +5,8 @@ import { useMe } from '@/features/auth/hooks/useMe'
 import { toast } from '@/stores/toast.store'
 import { BrandLogo } from '@/components/common/BrandLogo'
 
+// Guard de rutas basado en la sesión Supabase y las capacidades de `GET /me`.
+
 export type RouteGuard = 'authenticated' | 'member' | 'staff' | 'admin' | 'platform'
 
 interface ProtectedRouteProps {
@@ -12,6 +14,7 @@ interface ProtectedRouteProps {
   guard?: RouteGuard
 }
 
+// El admin de plataforma pasa cualquier guard institucional.
 function evaluateGuard(
   guard: RouteGuard,
   caps: { hasMembership: boolean; isStaff: boolean; isAdmin: boolean; isPlatformAdmin: boolean },
@@ -24,6 +27,12 @@ function evaluateGuard(
   return true
 }
 
+/**
+ * Protege el árbol de rutas según el nivel `guard`.
+ * Muestra estados de verificación de sesión/permisos, redirige a `/login` sin
+ * sesión, a `/sin-membresia` sin membresía institucional y a `/dashboard` si
+ * el perfil no cumple el guard solicitado.
+ */
 export function ProtectedRoute({ children, guard = 'authenticated' }: ProtectedRouteProps) {
   const { isAuthenticated, sessionLoaded } = useSession()
   const { isLoading, hasMembership, isAdmin, isStaff, isPlatformAdmin } = useMe()

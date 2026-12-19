@@ -1,3 +1,4 @@
+// Tabla de escalamientos con estado, enlace a conversación y acción "Resolver".
 import { Link } from 'react-router-dom'
 import { MessagesSquare, CheckCircle2, Inbox } from 'lucide-react'
 import { cn, formatDate } from '@/lib/utils'
@@ -13,6 +14,7 @@ interface EscalamientosTableProps {
   resolvingId?: number | null
 }
 
+/** Badge visual del estado del escalamiento; estados desconocidos se muestran como pendientes. */
 function EstadoBadge({ estado }: { estado: EscalamientoOut['workflow_estado'] }) {
   const resolved = estado === 'RESOLVED'
   return (
@@ -28,12 +30,17 @@ function EstadoBadge({ estado }: { estado: EscalamientoOut['workflow_estado'] })
   )
 }
 
+// Etiquetas legibles para motivos conocidos; si no hay mapeo se muestra el código original.
 const MOTIVO_LABEL: Record<string, string> = {
   DOMAIN_OUT_OF_SCOPE: 'Fuera de dominio',
   LLM_FAILURE: 'Fallo del modelo',
   FRUSTRATION: 'Posible frustración',
 }
 
+/**
+ * Tabla de escalamientos. `onResolve` habilita la columna de acciones y
+ * deshabilita el botón de la fila cuyo `id` coincide con `resolvingId`.
+ */
 export function EscalamientosTable({ items, loading = false, onResolve, resolvingId = null }: EscalamientosTableProps) {
   if (loading) {
     return (

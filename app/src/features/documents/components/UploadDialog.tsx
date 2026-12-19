@@ -1,3 +1,4 @@
+/** Modal de carga de un documento PDF nuevo con metadatos y categoría opcional. */
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -19,8 +20,10 @@ interface UploadDialogProps {
   onClose: () => void
 }
 
+// Límite de tamaño alineado con la validación del backend (25 MB).
 const MAX_SIZE = 25 * 1024 * 1024 // 25 MB
 
+/** Formulario de subida (POST /api/admin/documents); usa solo categorías activas. */
 export function UploadDialog({ open, onClose }: UploadDialogProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [fileName, setFileName] = useState<string | null>(null)
@@ -52,6 +55,7 @@ export function UploadDialog({ open, onClose }: UploadDialogProps) {
 
   const categoriaId = watch('categoria_id')
 
+  // Valida tipo PDF y tamaño máximo antes de asignar el archivo al formulario.
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     setFileError(null)
     const file = e.target.files?.[0]

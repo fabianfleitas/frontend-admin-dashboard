@@ -1,3 +1,7 @@
+/**
+ * Bloque de métricas IA: tokens, guard, fallos LLM, retrieval,
+ * consultas de voz/texto, latencias y tabla de tokens por modelo.
+ */
 import {
   ArrowDownToLine,
   ArrowUpFromLine,
@@ -17,6 +21,7 @@ function formatNumber(value: number | undefined): string {
   return new Intl.NumberFormat('es').format(value ?? 0)
 }
 
+/** Formatea una tasa 0–1 como porcentaje con un decimal. */
 function formatRate(value: number | undefined): string {
   const v = value ?? 0
   return `${(v * 100).toFixed(1)}%`
@@ -28,6 +33,7 @@ function formatLatency(ms: number | undefined): string {
   return `${(ms / 1000).toFixed(2)} s`
 }
 
+/** Renderiza los KPIs de IA a partir de MetricsOut. */
 export function MetricsIA({ metrics, loading = false }: { metrics: MetricsOut; loading?: boolean }) {
   return (
     <section className="space-y-3">
@@ -74,6 +80,7 @@ export function MetricsIA({ metrics, loading = false }: { metrics: MetricsOut; l
           icon={TriangleAlert}
           hint={`${formatNumber(metrics.total_llm_failed)} de ${formatNumber(metrics.total_llm_responses)}`}
           loading={loading}
+          // Por encima del 5% de fallos se resalta como advertencia.
           tone={metrics.llm_failed_rate > 0.05 ? 'warning' : 'default'}
         />
         <MetricCard

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+/** Esquema Zod del formulario de institución; acepta cadenas vacías en campos opcionales. */
 export const institutionSchema = z.object({
   codigo: z.string().trim().max(20).optional().or(z.literal('')),
   nombre: z.string().trim().min(1, 'El nombre es obligatorio').max(120),

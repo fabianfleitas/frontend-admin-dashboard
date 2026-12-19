@@ -1,3 +1,4 @@
+// Página pública /solicitar-acceso: formulario validado con Zod, honeypot y Turnstile opcional.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -5,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowLeft, CheckCircle2, Loader2, Send } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { ApiError, erroresDeCampo } from '@/lib/http-publico'
+import { TurnstileWidget } from '../components/TurnstileWidget'
 import { useCrearSolicitud } from '../hooks/useCrearSolicitud'
 import {
   PERFILES_SOLICITADOS,
@@ -16,6 +18,10 @@ import {
 const inputClass =
   'h-10 w-full rounded-md border border-line-default bg-surface-raised px-3 text-sm text-text-primary placeholder:text-text-tertiary focus:border-brand-primary focus:outline-none'
 
+// Si no hay site key, el widget no se muestra y el backend aplica honeypot y rate limit.
+const TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '').trim()
+
+/** Envoltorio de campo con label, hint y mensaje de error de validación. */
 function Field({
   label,
   id,
@@ -45,27 +51,65 @@ function Field({
   )
 }
 
+/** Formulario de solicitud de acceso institucional con estado de envío y errores por campo. */
 export function SolicitarAccesoPage() {
   const crear = useCrearSolicitud()
   const [enviado, setEnviado] = useState(false)
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null)
+  const [captchaToken, setCaptchaToken] = useState('')
+  const [captchaError, setCaptchaError] = useState<string | null>(null)
+  const [captchaResetKey, setCaptchaResetKey] = useState(0)
 
   const {
     register,
     handleSubmit,
     setError,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<SolicitudAccesoFormValues>({
     resolver: zodResolver(solicitudAccesoSchema),
-    defaultValues: { empresa: '', consentimiento: false as unknown as true },
+    defaultValues: {
+      empresa: '',
+      captcha_token: '',
+      consentimiento: false as unknown as true,
+    },
   })
+
+  // Limpia el token local y fuerza el reinicio del widget tras un envío fallido.
+  function resetCaptcha() {
+    setCaptchaToken('')
+    setValue('captcha_token', '')
+    setCaptchaResetKey((key) => key + 1)
+  }
 
   async function onSubmit(values: SolicitudAccesoFormValues) {
     setErrorGeneral(null)
+    if (TURNSTILE_SITE_KEY && !captchaToken) {
+      setCaptchaError('Completá la verificación de seguridad.')
+      return
+    }
     try {
       await crear.mutateAsync(toSolicitudPayload(values))
       setEnviado(true)
     } catch (err) {
+      // El token de Turnstile es de un solo uso; se reinicia en cualquier fallo.
+      if (TURNSTILE_SITE_KEY) resetCaptcha()
+
+      const detalle =
+        err instanceof ApiError
+          ? String((err.detail as { detail?: unknown } | undefined)?.detail ?? '')
+          : ''
+      // 400/503 con detalle de verificación se tratan como fallo de captcha, no general.
+      if (
+        err instanceof ApiError &&
+        (err.status === 400 || err.status === 503) &&
+        detalle.toLowerCase().includes('verificación de seguridad')
+      ) {
+        setCaptchaError('No pudimos validar la verificación. Volvé a intentarlo.')
+        return
+      }
+
+      // 422: mapea errores del backend solo a campos existentes en el esquema.
       if (err instanceof ApiError && err.status === 422) {
         const campos = erroresDeCampo(err)
         let aplicado = false
@@ -252,6 +296,7 @@ export function SolicitarAccesoPage() {
                 />
               </Field>
 
+              {/* Honeypot oculto: los bots que lo completan son descartados por el backend. */}
               <div
                 aria-hidden
                 className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
@@ -259,6 +304,20 @@ export function SolicitarAccesoPage() {
                 <label htmlFor="empresa">No completar este campo</label>
                 <input id="empresa" tabIndex={-1} autoComplete="off" {...register('empresa')} />
               </div>
+
+              <p className="text-xs leading-relaxed text-text-secondary">
+                <span className="font-medium text-text-primary">Aviso de privacidad:</span> los
+                datos que proporciones se tratan conforme a la Ley N.º 7593/2025 y se utilizan
+                exclusivamente para gestionar esta solicitud. El suministro es voluntario. Para más
+                información consultá la{' '}
+                <Link
+                  to="/privacidad"
+                  className="font-medium text-brand-primary underline underline-offset-4"
+                >
+                  política de privacidad
+                </Link>
+                .
+              </p>
 
               <div className="border-t border-line-subtle pt-6">
                 <label className="flex items-start gap-3 text-sm text-text-secondary">
@@ -274,6 +333,13 @@ export function SolicitarAccesoPage() {
                       className="font-medium text-brand-primary underline underline-offset-4"
                     >
                       términos y condiciones
+                    </Link>{' '}
+                    y la{' '}
+                    <Link
+                      to="/privacidad"
+                      className="font-medium text-brand-primary underline underline-offset-4"
+                    >
+                      política de privacidad
                     </Link>
                     .
                   </span>
@@ -284,6 +350,39 @@ export function SolicitarAccesoPage() {
                   </p>
                 )}
               </div>
+
+              {/* El bloque de verificación solo existe cuando hay site key configurada. */}
+              {TURNSTILE_SITE_KEY && (
+                <div>
+                  <p className="mb-2 text-sm font-medium text-text-primary">
+                    Verificación de seguridad
+                  </p>
+                  <TurnstileWidget
+                    siteKey={TURNSTILE_SITE_KEY}
+                    resetKey={captchaResetKey}
+                    onToken={(token) => {
+                      setCaptchaToken(token)
+                      setCaptchaError(null)
+                      setValue('captcha_token', token)
+                    }}
+                    onExpire={() => {
+                      setCaptchaToken('')
+                      setValue('captcha_token', '')
+                      setCaptchaError('La verificación expiró. Volvé a completarla.')
+                    }}
+                    onError={() => {
+                      setCaptchaToken('')
+                      setValue('captcha_token', '')
+                      setCaptchaError('No pudimos cargar la verificación. Recargá la página.')
+                    }}
+                  />
+                  {captchaError && (
+                    <p role="alert" className="mt-2 text-xs text-state-danger">
+                      {captchaError}
+                    </p>
+                  )}
+                </div>
+              )}
 
               {errorGeneral && (
                 <p
@@ -297,7 +396,7 @@ export function SolicitarAccesoPage() {
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || (Boolean(TURNSTILE_SITE_KEY) && !captchaToken)}
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand-primary px-6 text-sm font-medium text-white transition-colors hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? (

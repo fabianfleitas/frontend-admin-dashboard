@@ -2,6 +2,8 @@ import { CheckCircle2, Info, XCircle, X } from 'lucide-react'
 import { useToastStore, type ToastTone } from '@/stores/toast.store'
 import { cn } from '@/lib/utils'
 
+// Contenedor global de notificaciones leídas desde el store de toasts.
+
 const TONE_CLASSES: Record<ToastTone, string> = {
   success: 'border-success/40 bg-success-subtle text-success',
   error: 'border-danger/40 bg-danger-subtle text-danger',
@@ -14,6 +16,10 @@ const ICONS: Record<ToastTone, typeof CheckCircle2> = {
   info: Info,
 }
 
+/**
+ * Renderiza las notificaciones activas en la esquina inferior derecha.
+ * La región usa `aria-live="polite"` para anunciar cambios sin interrumpir.
+ */
 export function Toaster() {
   const toasts = useToastStore((s) => s.toasts)
   const dismiss = useToastStore((s) => s.dismiss)

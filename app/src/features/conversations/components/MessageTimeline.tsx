@@ -1,3 +1,4 @@
+/** Línea de tiempo cronológica de mensajes con feedback y conteo de fuentes por respuesta. */
 import { useEffect, useRef } from 'react'
 import { MessageBubble } from '@/features/chat/components/MessageBubble'
 import { EmptyState } from '@/components/feedback/EmptyState'
@@ -28,6 +29,7 @@ export function MessageTimeline({ messages }: MessageTimelineProps) {
 
   return (
     <div ref={scrollRef} className="space-y-4 overflow-y-auto">
+      {/* Copia antes de ordenar: no mutar la lista recibida por props. */}
       {messages
         .slice()
         .sort((a, b) => new Date(a.fecha_envio).getTime() - new Date(b.fecha_envio).getTime())

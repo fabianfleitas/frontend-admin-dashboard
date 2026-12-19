@@ -1,3 +1,4 @@
+/** Panel desplegable con las fuentes RAG recuperadas y el `audit_id` de la respuesta. */
 import { useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { RetrievedDocumentsTable } from './RetrievedDocumentsTable'

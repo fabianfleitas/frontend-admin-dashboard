@@ -1,3 +1,4 @@
+/** Cola global de notificaciones efímeras (se autodescartan a los 4s). */
 import { create } from 'zustand'
 
 export type ToastTone = 'success' | 'error' | 'info'
@@ -30,6 +31,7 @@ export const useToastStore = create<ToastState>((set) => ({
   clear: () => set({ toasts: [] }),
 }))
 
+/** API imperativa para lanzar toasts fuera de componentes/hooks. */
 export const toast = {
   success: (message: string, description?: string) =>
     useToastStore.getState().push({ tone: 'success', message, description }),

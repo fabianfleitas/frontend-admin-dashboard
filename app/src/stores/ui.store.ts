@@ -1,3 +1,4 @@
+/** Estado de UI pura (preferencias visuales); nunca datos de servidor. */
 import { create } from 'zustand'
 
 interface UiState {

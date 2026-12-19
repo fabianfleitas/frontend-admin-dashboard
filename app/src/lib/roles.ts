@@ -28,6 +28,7 @@ export function isPlatformAdmin(user: Pick<UserOut, 'is_platform_admin'> | null 
   return Boolean(user?.is_platform_admin)
 }
 
+/** Etiqueta legible del tipo de miembro para la UI; `null` indica ausencia de membresía. */
 export function memberTypeLabel(type: MemberType | null | undefined): string {
   switch (type) {
     case 'ADMIN':

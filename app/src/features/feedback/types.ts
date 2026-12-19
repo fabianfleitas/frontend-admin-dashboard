@@ -1,3 +1,4 @@
+// Tipos del módulo de retroalimentación de usuarios sobre respuestas del asistente.
 import type { PaginatedResponse } from '@/types/pagination'
 
 /** Feedback de usuario sobre un mensaje del asistente (`GET /api/admin/feedback`). */

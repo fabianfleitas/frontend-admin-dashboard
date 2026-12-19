@@ -1,3 +1,4 @@
+/** Esquema de validación del formulario de carga de documentos. */
 import { z } from 'zod'
 
 export const uploadDocumentSchema = z.object({

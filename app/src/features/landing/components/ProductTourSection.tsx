@@ -1,3 +1,4 @@
+// Sección de recorrido de producto en tres pasos (ancla #tour).
 import { Upload, MessagesSquare, LayoutDashboard } from 'lucide-react'
 import { Reveal, RevealGroup, RevealItem } from './Reveal'
 
@@ -13,25 +14,23 @@ const STEPS: Step[] = [
     number: '01',
     icon: Upload,
     title: 'Cargás la documentación',
-    description:
-      'Subís los PDFs con reglamentos, calendarios académicos y requisitos. El sistema los procesa, los indexa y los organiza por categorías.',
+    description: 'Subís los PDFs y el sistema los indexa por categorías.',
   },
   {
     number: '02',
     icon: MessagesSquare,
     title: 'El asistente responde con fuentes',
-    description:
-      'El estudiante consulta por voz o texto y recibe una respuesta construida con esa documentación, junto con el detalle de los fragmentos que la respaldan.',
+    description: 'El estudiante consulta y recibe una respuesta con sus fuentes.',
   },
   {
     number: '03',
     icon: LayoutDashboard,
     title: 'El equipo supervisa y audita',
-    description:
-      'Desde el panel institucional revisás las conversaciones, resolvés las derivaciones pendientes y seguís las métricas de uso y calidad.',
+    description: 'Revisás conversaciones, resolvés derivaciones y seguís métricas.',
   },
 ]
 
+/** Lista ordenada de los pasos de uso del sistema. */
 export function ProductTourSection() {
   return (
     <section id="tour" className="border-b border-line-subtle bg-surface-canvas">

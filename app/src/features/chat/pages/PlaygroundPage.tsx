@@ -1,3 +1,9 @@
+/**
+ * Playground del agente RAG (texto y voz opcional).
+ * Mantiene el estado local de la conversación en curso; el envío de voz usa un
+ * placeholder optimista `[Audio]`, el feedback se asocia al último mensaje del
+ * asistente y "Regenerar" reemplaza esa respuesta in-place.
+ */
 import { useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { Card } from '@/components/common/Card'
@@ -34,6 +40,7 @@ export function PlaygroundPage() {
     createConversation.isPending || chatQuery.isPending || voiceQuery.isPending || regenerate.isPending
   const lastAssistant = [...messages].reverse().find((m) => isAssistantMessage(m)) ?? null
 
+  // La conversación se crea perezosamente en el primer mensaje (texto o voz).
   async function ensureConversation(): Promise<number | null> {
     if (conversationId !== null) return conversationId
     try {
@@ -47,6 +54,7 @@ export function PlaygroundPage() {
     }
   }
 
+  // ID negativo para distinguir el mensaje optimista del ID real que asigna el backend.
   function optimisticUser(contenido: string): MessageOut {
     return {
       id: -Math.floor(Math.random() * 100000),
@@ -107,7 +115,7 @@ export function PlaygroundPage() {
     if (isLoading) return
     setAudioInteraction(null)
 
-    // Mensaje optimista del usuario (se reemplaza por el persistido con la transcripción).
+    // Placeholder optimista `[Audio]`; la respuesta trae el user_message con transcripción.
     const optimistic = optimisticUser('[Audio]')
     setMessages((prev) => [...prev, optimistic])
 
@@ -127,6 +135,7 @@ export function PlaygroundPage() {
       setAudioInteraction(result.audio_interaction)
     } catch (err) {
       setMessages((prev) => prev.filter((m) => m !== optimistic))
+      // 503 = STT/transcripción no disponible en el backend; mensaje específico.
       if (err instanceof ApiError && err.status === 503) {
         toast.error('No fue posible transcribir el audio. Intenta nuevamente.')
       } else {
@@ -157,6 +166,7 @@ export function PlaygroundPage() {
     }
   }
 
+  // "Nueva" descarta el hilo activo; el próximo mensaje creará otra conversación.
   function handleNewConversation() {
     setConversationId(null)
     setMessages([])

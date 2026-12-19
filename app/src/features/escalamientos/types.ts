@@ -1,7 +1,9 @@
+// Tipos del módulo de escalamientos a operador humano.
 import type { PaginatedResponse } from '@/types/pagination'
 
 /** Escalamiento a operador humano (`GET /api/admin/escalamientos`). */
 export interface EscalamientoOut {
+  /** Identificador de la notificación interna que respalda el escalamiento. */
   id: number
   institucion_id: number | null
   motivo: string

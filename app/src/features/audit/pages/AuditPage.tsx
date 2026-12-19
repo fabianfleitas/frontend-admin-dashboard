@@ -1,6 +1,11 @@
+/**
+ * Página de auditoría: listado paginado, filtros por acción/tipo,
+ * búsqueda local, exportación CSV y drawer de detalle.
+ */
 import { useState } from 'react'
 import { RefreshCw, Info, Download } from 'lucide-react'
 import { Button } from '@/components/common/Button'
+import { Select } from '@/components/forms/Select'
 import { SearchBar } from '@/components/common/SearchBar'
 import { Pagination } from '@/components/common/Pagination'
 import { ErrorState } from '@/components/feedback/ErrorState'
@@ -12,19 +17,57 @@ import type { AuditLogOut } from '../types'
 
 const PAGE_SIZE = 20
 
+const ACCION_OPTIONS = [
+  { value: 'DOC_UPLOAD', label: 'DOC_UPLOAD · Subir documento' },
+  { value: 'DOC_VERSION', label: 'DOC_VERSION · Nueva versión' },
+  { value: 'DOC_DEACTIVATE', label: 'DOC_DEACTIVATE · Desactivar documento' },
+  { value: 'DOC_REINDEX', label: 'DOC_REINDEX · Reindexar' },
+  { value: 'CATEGORY_CREATE', label: 'CATEGORY_CREATE · Crear categoría' },
+  { value: 'CATEGORY_UPDATE', label: 'CATEGORY_UPDATE · Editar categoría' },
+  { value: 'CATEGORY_DEACTIVATE', label: 'CATEGORY_DEACTIVATE · Desactivar categoría' },
+  { value: 'CONFIG_UPDATE', label: 'CONFIG_UPDATE · Cambiar configuración' },
+  { value: 'FEEDBACK_HIDE', label: 'FEEDBACK_HIDE · Ocultar feedback' },
+  { value: 'EMAIL_TEMPLATE_CREATE', label: 'EMAIL_TEMPLATE_CREATE' },
+  { value: 'EMAIL_TEMPLATE_UPDATE', label: 'EMAIL_TEMPLATE_UPDATE' },
+  { value: 'EMAIL_TEMPLATE_DEACTIVATE', label: 'EMAIL_TEMPLATE_DEACTIVATE' },
+  { value: 'SMTP_UPDATE', label: 'SMTP_UPDATE · Configurar SMTP' },
+  { value: 'NOTIFICATION_SEND_TEST', label: 'NOTIFICATION_SEND_TEST' },
+  { value: 'ESCALAMIENTO_RESOLVE', label: 'ESCALAMIENTO_RESOLVE · Resolver escalamiento' },
+  { value: 'CONVERSATION_HIDE', label: 'CONVERSATION_HIDE · Ocultar conversación' },
+]
+
+const TIPO_OPTIONS = [
+  { value: 'GESTION', label: 'Solo acciones de gestión' },
+  { value: 'IA', label: 'Solo respuestas de IA' },
+]
+
 export function AuditPage() {
   const [offset, setOffset] = useState(0)
   const [search, setSearch] = useState('')
+  const [accion, setAccion] = useState('')
+  const [tipo, setTipo] = useState('')
   const [selectedLog, setSelectedLog] = useState<AuditLogOut | null>(null)
 
-  const auditQuery = useAudit({ limit: PAGE_SIZE, offset })
+  // El filtro de tipo se traduce a solo_gestion: true (gestión), false (IA) o sin filtro.
+  const auditQuery = useAudit({
+    limit: PAGE_SIZE,
+    offset,
+    accion: accion || undefined,
+    soloGestion: tipo === 'GESTION' ? true : tipo === 'IA' ? false : undefined,
+  })
+
+  // Al cambiar un filtro se vuelve a la primera página.
+  const changeFilter = (setter: (v: string) => void) => (value: string) => {
+    setter(value)
+    setOffset(0)
+  }
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">Auditoría</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Trazabilidad completa de las evaluaciones del sistema RAG.
+          Trazabilidad de las evaluaciones de IA y de las acciones de gestión (quién modificó qué).
         </p>
       </div>
 
@@ -32,7 +75,21 @@ export function AuditPage() {
         <SearchBar
           value={search}
           onChange={setSearch}
-          placeholder="Buscar por ID, mensaje u observación…"
+          placeholder="Buscar por ID, mensaje, acción, entidad o actor…"
+        />
+        <Select
+          value={accion}
+          onChange={changeFilter(setAccion)}
+          options={ACCION_OPTIONS}
+          placeholder="Todas las acciones"
+          aria-label="Filtrar por acción"
+        />
+        <Select
+          value={tipo}
+          onChange={changeFilter(setTipo)}
+          options={TIPO_OPTIONS}
+          placeholder="Gestión + IA"
+          aria-label="Filtrar por tipo de registro"
         />
         <Button
           variant="secondary"
@@ -56,8 +113,8 @@ export function AuditPage() {
         </Button>
         <p className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
           <Info size={12} aria-hidden />
-          <code>AuditLogOut</code> no incluye prompt/respuesta/usuario — enlazar a Conversations
-          vía <code>mensaje_id</code>.
+          Los registros de IA no incluyen prompt/respuesta — enlazar a Conversations vía{' '}
+          <code>mensaje_id</code>.
         </p>
       </div>
 

@@ -1,3 +1,8 @@
+/**
+ * Vigilante de inactividad montado en la raíz: cierra sesión y redirige a /login.
+ * La duración se configura con `VITE_SESSION_IDLE_MINUTES` y el aviso previo con
+ * `VITE_SESSION_WARNING_SECONDS`.
+ */
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/common/Button'
@@ -21,6 +26,7 @@ export function SessionIdleWatcher() {
   const [active, setActive] = useState(false)
   const [showWarning, setShowWarning] = useState(false)
 
+  // Al expirar: cierra Supabase y navega con recarga completa para limpiar estado en memoria.
   const handleTimeout = useCallback(async () => {
     const { error } = await supabase.auth.signOut()
     if (!error) {
@@ -43,6 +49,7 @@ export function SessionIdleWatcher() {
     reset()
   }, [reset])
 
+  // Solo arma los timers si hay una sesión de Supabase activa.
   useEffect(() => {
     let mounted = true
     void supabase.auth.getSession().then(({ data }) => {

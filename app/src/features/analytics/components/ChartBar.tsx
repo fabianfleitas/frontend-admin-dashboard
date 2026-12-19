@@ -1,3 +1,4 @@
+/** Gráfico de barras Recharts con estado vacío configurable. */
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
 import { Card } from '@/components/common/Card'
 import { EmptyState } from '@/components/feedback/EmptyState'
@@ -11,6 +12,7 @@ interface ChartBarProps {
   emptyMessage?: string
 }
 
+/** Renderiza un bar chart de pares label/value dentro de una tarjeta. */
 export function ChartBar({ title, data, color = 'var(--color-signal-600)', emptyMessage }: ChartBarProps) {
   return (
     <Card className="space-y-3">

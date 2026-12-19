@@ -1,3 +1,4 @@
+/** Tabla del listado institucional con filtro cliente por título o ID. */
 import { cn } from '@/lib/utils'
 import { formatDate } from '@/lib/utils'
 import { Skeleton } from '@/components/feedback/Skeleton'
@@ -61,8 +62,6 @@ export function ConversationsTable({
             <th className="px-4 py-3 font-medium">Título</th>
             <th className="px-4 py-3 font-medium">Mensajes</th>
             <th className="px-4 py-3 font-medium">Última interacción</th>
-            <th className="px-4 py-3 font-medium">Valoración</th>
-            <th className="px-4 py-3 font-medium">Latencia</th>
           </tr>
         </thead>
         <tbody className="divide-y">
@@ -84,12 +83,6 @@ export function ConversationsTable({
                 <td className="px-4 py-3 text-muted-foreground">{conv.message_count}</td>
                 <td className="px-4 py-3 text-muted-foreground">
                   {formatDate(conv.last_interaction)}
-                </td>
-                <td className="px-4 py-3 text-xs text-muted-foreground">
-                  Nivel 2 — pendiente en backend
-                </td>
-                <td className="px-4 py-3 text-xs text-muted-foreground">
-                  Nivel 2 — pendiente en backend
                 </td>
               </tr>
             )

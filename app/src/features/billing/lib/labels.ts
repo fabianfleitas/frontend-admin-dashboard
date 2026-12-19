@@ -1,3 +1,4 @@
+/** Traducciones y formateadores de etiquetas de facturación (intervalos, estados locales y de Stripe). */
 export const INTERVALO_LABELS: Record<string, string> = {
   MONTH: 'Mes',
   YEAR: 'Año',

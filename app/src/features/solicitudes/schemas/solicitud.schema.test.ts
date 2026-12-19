@@ -1,6 +1,8 @@
+// Pruebas unitarias de validación y normalización del formulario de solicitud de acceso.
 import { describe, expect, it } from 'vitest'
 import { solicitudAccesoSchema, toSolicitudPayload } from './solicitud.schema'
 
+// Base válida que cada prueba sobrescribe parcialmente.
 const VALIDO = {
   institucion_nombre: 'Universidad Ejemplo',
   persona_contacto: 'Ana Pérez',
@@ -70,6 +72,20 @@ describe('toSolicitudPayload', () => {
     expect(payload.institucion_nombre).toBe('Universidad Ejemplo')
     expect(payload.consentimiento).toBe(true)
     expect(payload.empresa).toBe('')
+  })
+
+  it('incluye el token de captcha cuando existe', () => {
+    const values = solicitudAccesoSchema.parse({ ...VALIDO, captcha_token: ' tok_123 ' })
+    const payload = toSolicitudPayload(values)
+
+    expect(payload.captcha_token).toBe('tok_123')
+  })
+
+  it('envía null cuando no hay token de captcha', () => {
+    const values = solicitudAccesoSchema.parse({ ...VALIDO, captcha_token: '' })
+    const payload = toSolicitudPayload(values)
+
+    expect(payload.captcha_token).toBeNull()
   })
 
   it('deja null los opcionales vacíos', () => {

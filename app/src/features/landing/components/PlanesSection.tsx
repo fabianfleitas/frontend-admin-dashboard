@@ -1,14 +1,18 @@
+// Sección de planes y condiciones comerciales de referencia.
+// Si el contacto institucional no está configurado, el CTA de propuesta se reemplaza por un texto.
 import { Building2, Gauge, Info, Mail, Plug, Users } from 'lucide-react'
 import { mailtoPropuesta } from '@/lib/contacto'
 import { AVISO_REFERENCIA, CONDICIONES, PLANES, formatearGuaranies } from '../data/planes'
 import { Reveal, RevealGroup, RevealItem } from './Reveal'
 
+// Ícono por id de condición; las condiciones sin ícono se muestran sin él.
 const ICONOS: Record<string, typeof Users> = {
   implementacion: Building2,
   integracion: Plug,
   'consumo-ia': Gauge,
 }
 
+/** Lista planes anuales, servicios cotizados aparte y el enlace de propuesta si está configurado. */
 export function PlanesSection() {
   const mailto = mailtoPropuesta()
 
@@ -20,14 +24,19 @@ export function PlanesSection() {
             Planes y condiciones de contratación
           </h2>
           <p className="mt-3 text-text-secondary">
-            La suscripción anual se determina por el límite de usuarios de la institución. La
-            implementación y las integraciones se cotizan por separado, según el alcance.
+            La suscripción anual depende del límite de usuarios. Implementación e integraciones se
+            cotizan aparte.
           </p>
         </Reveal>
 
         <Reveal className="mt-8 flex items-start gap-3 rounded-xl border border-line-subtle bg-surface-raised px-5 py-4">
           <Info size={18} className="mt-0.5 shrink-0 text-text-secondary" aria-hidden />
-          <p className="text-sm text-text-secondary">{AVISO_REFERENCIA}</p>
+          <details>
+            <summary className="cursor-pointer text-sm text-text-secondary">
+              Importes de referencia; la propuesta final se acuerda con la institución.
+            </summary>
+            <p className="mt-2 text-sm text-text-secondary">{AVISO_REFERENCIA}</p>
+          </details>
         </Reveal>
 
         <RevealGroup className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -55,8 +64,7 @@ export function PlanesSection() {
               </p>
               <p className="mt-1 text-sm text-text-secondary">por año</p>
               <p className="mt-4 border-t border-line-subtle pt-4 text-sm text-text-secondary">
-                Incluye hasta {plan.maxUsuarios.toLocaleString('es-PY')} usuarios, con la capacidad de
-                uso de inteligencia artificial definida para el plan.
+                Incluye hasta {plan.maxUsuarios.toLocaleString('es-PY')} usuarios.
               </p>
             </RevealItem>
           ))}
@@ -88,12 +96,17 @@ export function PlanesSection() {
                   </span>
                 )}
                 <h4 className="mt-4 text-base font-semibold text-text-primary">{c.concepto}</h4>
-                <p className="mt-2 text-sm text-text-secondary">{c.alcance}</p>
                 <p className="mt-4 text-xl font-semibold text-text-primary">
                   {formatearGuaranies(c.monto)}
                 </p>
                 {c.periodicidad && <p className="mt-1 text-sm text-text-secondary">{c.periodicidad}</p>}
-                {c.nota && <p className="mt-3 text-xs text-text-secondary">{c.nota}</p>}
+                <details className="mt-3 border-t border-line-subtle pt-3">
+                  <summary className="cursor-pointer text-sm font-medium text-brand-primary">
+                    Ver más
+                  </summary>
+                  <p className="mt-2 text-sm text-text-secondary">{c.alcance}</p>
+                  {c.nota && <p className="mt-2 text-xs text-text-secondary">{c.nota}</p>}
+                </details>
               </RevealItem>
             )
           })}
@@ -104,8 +117,7 @@ export function PlanesSection() {
             ¿Necesitás una propuesta para tu institución?
           </h3>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-text-secondary">
-            Contanos la cantidad de usuarios, la documentación que vas a cargar y las integraciones
-            que necesitás, y te devolvemos una propuesta ajustada a ese alcance.
+            Contanos tu cantidad de usuarios y te enviamos una propuesta a medida.
           </p>
           <div className="mt-6 flex justify-center">
             {mailto ? (

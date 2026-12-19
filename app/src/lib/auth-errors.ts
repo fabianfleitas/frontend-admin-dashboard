@@ -21,8 +21,13 @@ const SESSION_FATAL_DETAILS = [
  */
 const TRANSIENT_MARKER = 'JWT verification failed'
 
+/**
+ * Veredicto de un 401: `session_fatal` amerita cerrar sesión; `transient`
+ * solo propaga el error (fallo de red al verificar o `detail` desconocido).
+ */
 export type UnauthorizedVerdict = 'session_fatal' | 'transient'
 
+/** Error lanzado por `http.ts` cuando no hay access token disponible; no llama a `fetch`. */
 export class SessionMissingError extends Error {
   constructor(message = 'No hay sesión de Supabase disponible para esta petición.') {
     super(message)

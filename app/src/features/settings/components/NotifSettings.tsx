@@ -1,3 +1,7 @@
+/**
+ * Ajustes de correo: formulario SMTP (GET/PUT /api/admin/smtp),
+ * envío de prueba y listado de las últimas notificaciones.
+ */
 import { useState } from 'react'
 import { Mail, Send, RefreshCw } from 'lucide-react'
 import { Card } from '@/components/common/Card'
@@ -10,6 +14,7 @@ import { useSmtpConfig, useNotifications } from '../hooks/useSmtpConfig'
 import { useUpdateSmtpConfig, useSendTestNotification } from '../hooks/useUpdateSmtpConfig'
 import { toast } from '@/stores/toast.store'
 
+/** Sección de configuración SMTP y notificaciones dentro de SettingsPage. */
 export function NotifSettings() {
   const smtpQuery = useSmtpConfig()
   const notificationsQuery = useNotifications({ limit: 20 })
@@ -26,6 +31,7 @@ export function NotifSettings() {
   const [activo, setActivo] = useState(true)
   const [formInitialized, setFormInitialized] = useState(false)
 
+  // Inicializa el formulario una sola vez al cargar la configuración; luego respeta ediciones locales.
   if (smtpQuery.isSuccess && !formInitialized) {
     const c = smtpQuery.data
     setServidor(c.servidor)
@@ -39,6 +45,7 @@ export function NotifSettings() {
   }
 
   function handleSave() {
+    // La contraseña no se devuelve desde el backend: solo se envía si el usuario la escribió.
     updateSmtp.mutate(
       {
         servidor,
@@ -53,6 +60,7 @@ export function NotifSettings() {
       },
       {
         onSuccess: () => {
+          // Se limpia la contraseña tras guardar para no mantenerla en memoria del formulario.
           setPassword('')
           toast.success('Configuración SMTP guardada.')
         },
@@ -143,6 +151,7 @@ export function NotifSettings() {
   )
 }
 
+/** Campo de texto controlado reutilizado en el formulario SMTP. */
 function Field({ label, value, onChange, placeholder, type = 'text' }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string }) {
   return (
     <div className="space-y-1.5">

@@ -1,3 +1,5 @@
+/** Tipos de dashboard y métricas (respuesta de GET /ready y GET /api/admin/metrics). */
+/** Estado de readiness y salud de servicios dependientes. */
 export interface ReadyOut {
   status: string
   services: Record<string, boolean>
@@ -5,6 +7,7 @@ export interface ReadyOut {
 
 export type TokensByModel = Record<string, Record<string, number>>
 
+/** Métricas agregadas del sistema, incluyendo filtros aplicados y series. */
 export interface MetricsOut {
   total_queries: number
   total_conversations: number
@@ -60,6 +63,7 @@ export interface CategoryMetricOut {
   consultas: number
 }
 
+/** Filtros opcionales aceptados por GET /api/admin/metrics. */
 export interface MetricsFilters {
   desde?: string
   hasta?: string

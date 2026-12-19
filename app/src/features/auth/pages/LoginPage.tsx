@@ -1,3 +1,8 @@
+/**
+ * Página de inicio de sesión.
+ * Los métodos se muestran según flags: correo+contraseña (`VITE_AUTH_EMAIL_PASSWORD_ENABLED`,
+ * default false) y Google (`VITE_AUTH_GOOGLE_ENABLED`, default true).
+ */
 import { useState } from 'react'
 import { useNavigate, useLocation, Link, Navigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -48,10 +53,12 @@ export function LoginPage() {
 
   const from = (location.state as { from?: string } | null)?.from ?? '/dashboard'
 
+  // Redirige solo cuando Supabase confirmó que la sesión persistida sigue vigente.
   if (sessionLoaded && isAuthenticated && sessionChecked && sessionValid) {
     return <Navigate to={from} replace />
   }
 
+  // Mientras se valida la sesión, evita mostrar el formulario (y evita falsos redirects).
   if (isAuthenticated && !sessionChecked) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6">
@@ -88,6 +95,7 @@ export function LoginPage() {
     }
   }
 
+  // El separador solo tiene sentido si ambos métodos están visibles.
   const showDivider = AUTH_EMAIL_PASSWORD_ENABLED && AUTH_GOOGLE_ENABLED
 
   return (
@@ -287,6 +295,24 @@ export function LoginPage() {
 
               <p className="mt-6 text-center text-xs text-muted-foreground">
                 Solo cuentas autorizadas por el panel administrativo.
+              </p>
+
+              <p className="mt-3 text-center text-xs text-muted-foreground">
+                Al ingresar aceptás los{' '}
+                <Link
+                  to="/terminos"
+                  className="font-medium underline underline-offset-4 hover:text-foreground"
+                >
+                  términos y condiciones
+                </Link>{' '}
+                y la{' '}
+                <Link
+                  to="/privacidad"
+                  className="font-medium underline underline-offset-4 hover:text-foreground"
+                >
+                  política de privacidad
+                </Link>
+                .
               </p>
             </div>
           </div>

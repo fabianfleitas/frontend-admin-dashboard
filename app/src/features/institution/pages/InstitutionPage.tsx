@@ -1,3 +1,4 @@
+// Página de institución: perfil del usuario (GET /me) editable en su nombre y datos institucionales.
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -18,6 +19,10 @@ const profileSchema = z
 
 type ProfileFormValues = z.infer<typeof profileSchema>
 
+/**
+ * Muestra el perfil institucional desde la sesión (`useMe`) y permite actualizar
+ * el nombre mediante `useUpdateMe`; la configuración avanzada queda pendiente.
+ */
 export function InstitutionPage() {
   const me = useMe()
   const updateMe = useUpdateMe()
@@ -30,6 +35,7 @@ export function InstitutionPage() {
     formState: { errors },
   } = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
+    // `values` mantiene el formulario sincronizado con el perfil cargado por `useMe`.
     values: { full_name: me.fullName ?? '' },
   })
 
@@ -37,6 +43,7 @@ export function InstitutionPage() {
     await updateMe.mutateAsync({ full_name: values.full_name })
     setEditing(false)
     setSaved(true)
+    // Confirmación temporal; no se limpia el timer al desmontar.
     setTimeout(() => setSaved(false), 2500)
   }
 

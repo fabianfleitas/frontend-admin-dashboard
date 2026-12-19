@@ -1,6 +1,8 @@
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 
+// Migas de pan derivadas de la ruta actual; los segmentos desconocidos se muestran decodificados.
+
 const LABELS: Record<string, string> = {
   dashboard: 'Panel',
   documents: 'Base de conocimiento',
@@ -17,6 +19,10 @@ const LABELS: Record<string, string> = {
   platform: 'Plataforma',
 }
 
+/**
+ * Navegación jerárquica de la ubicación actual.
+ * El último segmento se marca con `aria-current="page"` y no es enlace.
+ */
 export function Breadcrumb() {
   const { pathname } = useLocation()
   const segments = pathname.split('/').filter(Boolean)

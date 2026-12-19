@@ -1,3 +1,7 @@
+/**
+ * Timeline de actividad reciente basado en los últimos registros de auditoría.
+ * Se deshabilita la consulta si el usuario no es staff ni platform admin.
+ */
 import { History } from 'lucide-react'
 import { Card } from '@/components/common/Card'
 import { EmptyState } from '@/components/feedback/EmptyState'
@@ -7,11 +11,13 @@ import { useAuthCapabilities } from '@/features/auth/hooks/useAuthCapabilities'
 import { useAudit } from '@/features/audit/hooks/useAudit'
 import { formatDate } from '@/lib/utils'
 
+/** Formatea un score 0–1 como porcentaje. */
 function formatScore(value: number | null): string {
   if (value === null) return '—'
   return `${Math.round(value * 100)}%`
 }
 
+/** Color semántico según umbrales de score (0.85 y 0.6). */
 function scoreTone(value: number | null): string {
   if (value === null) return 'text-muted-foreground'
   if (value >= 0.85) return 'text-success'
@@ -19,6 +25,7 @@ function scoreTone(value: number | null): string {
   return 'text-danger'
 }
 
+/** Lista los 8 registros de auditoría más recientes si el perfil tiene acceso. */
 export function ActivityTimeline() {
   const { isStaff, isPlatformAdmin } = useAuthCapabilities()
   const canViewAudit = isStaff || isPlatformAdmin

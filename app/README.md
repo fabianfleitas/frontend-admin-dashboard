@@ -62,7 +62,7 @@ src/
     dashboard/          KPIs + estado del sistema + actividad reciente (GET /ready + /api/admin/metrics + /api/admin/audit)
     documents/          Knowledge Base (CRUD + versiones + reindex + gestión de categorías CRUD)
     chat/               AI Agent Playground (POST /api/chat/query, voz POST /api/chat/voice con grabación/subida + reproducción, feedback)
-    conversations/      Listado + drawer (timeline + contexto recuperado + feedback) + ocultar (DELETE = soft-delete) + deep-linking
+    conversations/      Listado institucional (GET /api/admin/conversations) + drawer (timeline + contexto recuperado + feedback) + ocultar solo propias (DELETE = soft-delete) + deep-linking
     analytics/          KPIs + gráficos (Recharts) + filtros período/categoría/modelo/documento + export CSV
     audit/              Trazabilidad (GET /api/admin/audit + export CSV)
     feedback/           Moderación global de feedback (GET /api/admin/feedback, filtro por rating)
@@ -109,7 +109,7 @@ Ver `../AGENTS.md` §"Known spec-vs-OpenAPI deltas". Las más relevantes en cód
 - **Audit**: `AuditLogOut` no trae prompt/respuesta/usuario → drawer enlaza a Conversations via `mensaje_id`.
 - **MessageOut**: incluye `sources` (documentos recuperados, batch) y `rating`/`feedback_comment` desde `GET /api/conversations/{id}` y `.../messages` → `ContextViewer`/`FeedbackBadge`.
 - **DocumentStatus**: enum `PENDING/PROCESSING/READY/FAILED`. `INACTIVE` = `activo === false`.
-- **Voice** (`POST /api/chat/voice`): opcional MVP; UI implementada (grabación MediaRecorder + adjuntar archivo + reproducción de la respuesta vía `GET /api/chat/audio/{id}`). Formato de grabación (webm/mp4) pendiente de validar con el STT del backend.
+- **Voice** (`POST /api/chat/voice`): opcional MVP; UI implementada (grabación MediaRecorder + adjuntar archivo + reproducción de la respuesta vía `GET /api/chat/audio/{id}`). Formato de grabación (webm/mp4) pendiente de validar con el STT del backend — ver [`../../PENDIENTES.md`](../../PENDIENTES.md) Q9.
 
 ## Tests
 

@@ -1,3 +1,8 @@
+/**
+ * Página de analítica: KPIs, métricas IA, series temporales y
+ * distribuciones (tokens por modelo, top documentos y categorías)
+ * obtenidas de GET /api/admin/metrics.
+ */
 import { useState } from 'react'
 import { BarChart3, MessagesSquare, FileText, ThumbsUp, Clock, Target, Gauge, HeartPulse, Download } from 'lucide-react'
 import { Button } from '@/components/common/Button'
@@ -30,13 +35,14 @@ function formatLatency(ms: number): string {
   return `${(ms / 1000).toFixed(2)} s`
 }
 
+/** Contenedor de analítica con filtros Nivel 2 y exportación CSV. */
 export function AnalyticsPage() {
   const [filters, setFilters] = useState<AnalyticsFilters>(DEFAULT_FILTERS)
   const analyticsQuery = useAnalytics(filters)
   const documentsQuery = useDocuments({ limit: 100 })
   const metrics = analyticsQuery.data
 
-  // Series temporales: usar series entregadas por /api/admin/metrics
+  // Series temporales: usar series entregadas por /api/admin/metrics (granularidad diaria).
   const series = metrics?.series ?? []
   const queriesTrend: ChartPoint[] = series.map((s) => ({ label: s.fecha, value: s.conversaciones }))
   const tokensTrend: ChartPoint[] = series.map((s) => ({ label: s.fecha, value: s.tokens_input + s.tokens_output }))
@@ -60,7 +66,7 @@ export function AnalyticsPage() {
     .sort((a, b) => b.value - a.value)
     .slice(0, 8)
 
-  // Documentos más consultados y distribución por categoría (agregados por /api/admin/metrics)
+  // Documentos más consultados y distribución por categoría: agregados ya deduplicados por mensaje en backend.
   const topDocumentsChart: ChartPoint[] = (metrics?.top_documents ?? []).map((d) => ({
     label: d.titulo ?? `#${d.documento_id}`,
     value: d.consultas,

@@ -1,3 +1,8 @@
+/**
+ * Página institucional de conversaciones (guard staff: ADMIN|SECRETARIA).
+ * Usa `GET /api/admin/conversations` con aislamiento por institución; el drawer
+ * se abre por deep-link `/conversations/:id`.
+ */
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { RefreshCw, Eye } from 'lucide-react'
@@ -7,7 +12,7 @@ import { Pagination } from '@/components/common/Pagination'
 import { ErrorState } from '@/components/feedback/ErrorState'
 import { ConversationsTable } from '../components/ConversationsTable'
 import { ConversationDrawer } from '../components/ConversationDrawer'
-import { useConversations } from '../hooks/useConversations'
+import { useAdminConversations } from '../hooks/useAdminConversations'
 
 const PAGE_SIZE = 20
 
@@ -19,7 +24,7 @@ export function ConversationsPage() {
   const { id } = useParams()
   const navigate = useNavigate()
 
-  const conversationsQuery = useConversations({
+  const conversationsQuery = useAdminConversations({
     limit: PAGE_SIZE,
     offset,
     includeHidden,
@@ -56,7 +61,7 @@ export function ConversationsPage() {
           Conversaciones
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Inspección de conversaciones generadas por los usuarios del asistente.
+          Supervisión de las conversaciones generadas por los usuarios de la institución.
         </p>
       </div>
 
@@ -72,6 +77,7 @@ export function ConversationsPage() {
             checked={includeHidden}
             onChange={(e) => {
               setIncludeHidden(e.target.checked)
+              // Reinicia la paginación al cambiar el filtro del backend.
               setOffset(0)
             }}
             className="h-4 w-4 rounded border-border text-primary focus:ring-primary"

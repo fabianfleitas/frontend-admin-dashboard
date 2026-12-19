@@ -1,3 +1,4 @@
+/** Esquema de validación del formulario de creación/edición de categorías. */
 import { z } from 'zod'
 
 export const categorySchema = z.object({

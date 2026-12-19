@@ -1,3 +1,4 @@
+// Badge del rol legacy del usuario.
 import { cn } from '@/lib/utils'
 import type { UserRole } from '../types'
 
@@ -15,6 +16,7 @@ const TONE_CLASSES: Record<Tone, string> = {
   neutral: 'bg-muted text-muted-foreground',
 }
 
+/** Muestra la etiqueta y el tono asociados al rol legacy. */
 export function RoleBadge({ role, className }: { role: UserRole; className?: string }) {
   const cfg = ROLE_CONFIG[role]
   return (

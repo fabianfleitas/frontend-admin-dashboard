@@ -1,8 +1,10 @@
+// Barra de navegación fija de la landing con anclas y accesos a login/solicitud.
 import { Link, useNavigate } from 'react-router-dom'
 import { LogIn } from 'lucide-react'
 import { Button } from '@/components/common/Button'
 import { BrandLogo } from '@/components/common/BrandLogo'
 
+/** Navegación superior; las anclas apuntan a ids de secciones del landing. */
 export function LandingNav() {
   const navigate = useNavigate()
 

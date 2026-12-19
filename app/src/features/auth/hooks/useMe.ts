@@ -10,6 +10,10 @@ import {
 } from '@/lib/roles'
 import type { MemberType, UserRole } from '@/features/users/types'
 
+/**
+ * Carga `GET /me` (query key `['me', user.id]`) y sincroniza el perfil en el store.
+ * Devuelve permisos derivados con los helpers de `lib/roles` (`tipo_miembro` manda).
+ */
 export function useMe() {
   const user = useAuthStore((s) => s.user)
   const profile = useAuthStore((s) => s.profile)
