@@ -13,5 +13,5 @@ export interface SolicitudAccesoOut {
 export function crearSolicitudAcceso(
   payload: SolicitudAccesoPayload,
 ): Promise<SolicitudAccesoOut> {
-  return postPublico<SolicitudAccesoOut>('/public/solicitudes-acceso', { body: payload })
+  return postPublico<SolicitudAccesoOut>('/api/public/solicitudes-acceso', { body: payload })
 }
