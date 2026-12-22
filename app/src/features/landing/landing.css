@@ -1,0 +1,218 @@
+/*
+ * Estilos exclusivos del landing público.
+ *
+ * Regla: todo selector cuelga de `.landing`, así nada de aquí alcanza al panel
+ * autenticado. Los colores salen de los tokens --vx-* (styles/voxia.css); los
+ * únicos literales son los dos degradados decorativos, porque la paleta Voxia
+ * no define degradados y el landing los usa solo como acento visual.
+ */
+
+.landing {
+  --ld-brand-400: #9ac8f4;
+  --ld-accent-300: #a0e8e3;
+  --ld-gradient-brand: linear-gradient(92deg, var(--vx-brand-primary), var(--vx-accent));
+  --ld-gradient-line: linear-gradient(
+    90deg,
+    var(--vx-brand-border-strong),
+    var(--vx-accent-on-dark),
+    var(--vx-brand-border-strong)
+  );
+  --ld-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Las anclas quedan por debajo de la barra fija (h-16). */
+.landing section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ---- tipografía ---- */
+
+.landing-gradient-text {
+  background-image: var(--ld-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- tarjetas ---- */
+
+.landing-card {
+  border: 1px solid var(--vx-border-subtle);
+  border-radius: 16px;
+  background: var(--vx-surface-raised);
+  box-shadow: var(--vx-shadow-xs);
+  transition:
+    transform 0.3s var(--ld-ease),
+    box-shadow 0.3s var(--ld-ease),
+    border-color 0.3s var(--ld-ease);
+}
+
+.landing-card--accent {
+  border-color: var(--vx-accent-border);
+  background: linear-gradient(160deg, var(--vx-accent-subtle), var(--vx-surface-raised) 65%);
+}
+
+.landing-card--featured {
+  border-color: var(--vx-brand-border-strong);
+  background: linear-gradient(160deg, var(--vx-brand-subtle), var(--vx-surface-raised) 70%);
+}
+
+.landing-card--dark {
+  border-color: transparent;
+  background: var(--vx-brand-900);
+  color: var(--vx-text-on-dark);
+}
+
+@media (hover: hover) {
+  .landing-card:not(.landing-card--dark, .landing-card--static):hover {
+    transform: translateY(-4px);
+    box-shadow: var(--vx-shadow-lg);
+    border-color: var(--vx-brand-border-strong);
+  }
+
+  .landing-card--accent:hover {
+    border-color: var(--vx-accent);
+  }
+}
+
+/* ---- fondos decorativos ---- */
+
+.landing-grid {
+  background-image:
+    linear-gradient(to right, var(--vx-brand-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vx-brand-border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.landing-grid--dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+}
+
+.landing-fade-mask {
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 0%, black 10%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 0%, black 10%, transparent 72%);
+}
+
+.landing-fade-mask--center {
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 10%, transparent 75%);
+}
+
+.landing-glow-brand {
+  background: var(--ld-brand-400);
+  opacity: 0.5;
+  filter: blur(72px);
+}
+
+.landing-glow-accent {
+  background: var(--ld-accent-300);
+  opacity: 0.55;
+  filter: blur(80px);
+}
+
+/* Sobre fondos oscuros el resplandor baja de intensidad para no lavar el texto claro. */
+.landing-glow--soft {
+  opacity: 0.2;
+}
+
+.landing-aurora {
+  animation: landing-drift 18s var(--ld-ease) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes landing-drift {
+  from {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6%, 6%, 0) scale(1.15);
+  }
+}
+
+.landing-gradient-line {
+  background: var(--ld-gradient-line);
+}
+
+/* ---- microinteracciones ---- */
+
+.landing-waveform {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.landing-waveform > span {
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: center;
+  animation: landing-wave 1.2s ease-in-out infinite;
+}
+
+@keyframes landing-wave {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Pulso de 1.2 s sobre el micrófono: el único movimiento de la interfaz de Voxia. */
+.landing-mic-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--vx-accent);
+  animation: landing-pulse 1.2s ease-out infinite;
+}
+
+@keyframes landing-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* ---- <details> sin el marcador nativo ---- */
+
+.landing details > summary {
+  list-style: none;
+}
+
+.landing details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-chevron {
+  transition: transform 0.25s var(--ld-ease);
+}
+
+.landing details[open] > summary .landing-chevron {
+  transform: rotate(180deg);
+}
+
+/* ---- movimiento reducido ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing .landing-aurora,
+  .landing .landing-waveform > span,
+  .landing .landing-mic-pulse::after {
+    animation: none;
+  }
+
+  .landing .landing-card,
+  .landing .landing-chevron {
+    transition: none;
+  }
+}

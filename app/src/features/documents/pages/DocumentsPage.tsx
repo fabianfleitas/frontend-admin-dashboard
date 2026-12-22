@@ -24,11 +24,11 @@ const PAGE_SIZE = 20
 
 const STATUS_OPTIONS = [
   { value: 'ALL', label: 'Todos los estados' },
-  { value: 'READY', label: 'Ready' },
-  { value: 'PROCESSING', label: 'Processing' },
-  { value: 'PENDING', label: 'Pending' },
-  { value: 'FAILED', label: 'Failed' },
-  { value: 'INACTIVE', label: 'Inactive' },
+  { value: 'READY', label: 'Listo' },
+  { value: 'PROCESSING', label: 'Procesando' },
+  { value: 'PENDING', label: 'Pendiente' },
+  { value: 'FAILED', label: 'Fallido' },
+  { value: 'INACTIVE', label: 'Inactivo' },
 ]
 
 type StatusFilter = DocumentStatus | 'INACTIVE' | 'ALL'

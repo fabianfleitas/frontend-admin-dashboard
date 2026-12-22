@@ -3,21 +3,28 @@ import { describe, expect, it } from 'vitest'
 import { AVISO_REFERENCIA, CONDICIONES, MONEDA, PLANES, formatearGuaranies } from './planes'
 
 describe('PLANES', () => {
-  it('expone los cinco tramos de la tabla comercial', () => {
+  it('expone los cinco planes de la tabla comercial', () => {
     expect(PLANES).toHaveLength(5)
+    expect(PLANES.map((p) => p.nombre)).toEqual([
+      'Básico',
+      'Estándar',
+      'Profesional',
+      'Institucional',
+      'Enterprise',
+    ])
     expect(PLANES.map((p) => p.maxUsuarios)).toEqual([500, 1000, 2500, 5000, 10000])
   })
 
-  it('conserva los precios anuales de referencia', () => {
-    expect(PLANES.map((p) => p.precioAnual)).toEqual([
-      26000000, 27300000, 31000000, 37200000, 49500000,
+  it('conserva los precios mensuales de referencia', () => {
+    expect(PLANES.map((p) => p.precioMensual)).toEqual([
+      1542000, 1667000, 2000000, 2500000, 3250000,
     ])
   })
 
   it('mantiene límites y precios crecientes', () => {
     for (let i = 1; i < PLANES.length; i += 1) {
       expect(PLANES[i].maxUsuarios).toBeGreaterThan(PLANES[i - 1].maxUsuarios)
-      expect(PLANES[i].precioAnual).toBeGreaterThan(PLANES[i - 1].precioAnual)
+      expect(PLANES[i].precioMensual).toBeGreaterThan(PLANES[i - 1].precioMensual)
     }
   })
 
@@ -27,7 +34,7 @@ describe('PLANES', () => {
     for (const p of PLANES) {
       expect(p.maxUsuarios).toBeGreaterThanOrEqual(500)
       expect(p.maxUsuarios).toBeLessThanOrEqual(10000)
-      expect(p.precioAnual).toBeGreaterThan(0)
+      expect(p.precioMensual).toBeGreaterThan(0)
     }
   })
 })

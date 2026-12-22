@@ -22,6 +22,9 @@ import { useAuthCapabilities } from '@/features/auth/hooks/useAuthCapabilities'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import type { RouteGuard } from '@/components/common/ProtectedRoute'
 
+// El admin de plataforma tiene una vista propia: Panel mínimo + Plataforma.
+const SUPERADMIN_NAV_PATHS = new Set(['/dashboard', '/platform'])
+
 // Barra lateral de navegación filtrada por las capacidades del usuario.
 
 interface NavItem {
@@ -36,8 +39,8 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/documents', label: 'Base de conocimiento', icon: BookOpen, guard: 'staff' },
   { to: '/playground', label: 'Agente de IA', icon: Bot, guard: 'staff' },
   { to: '/conversations', label: 'Conversaciones', icon: MessagesSquare, guard: 'staff' },
-  { to: '/analytics', label: 'Analítica', icon: BarChart3, guard: 'staff' },
-  { to: '/audit', label: 'Auditoría', icon: ShieldCheck, guard: 'staff' },
+  { to: '/analytics', label: 'Analítica', icon: BarChart3, guard: 'admin' },
+  { to: '/audit', label: 'Auditoría', icon: ShieldCheck, guard: 'admin' },
   { to: '/feedback', label: 'Retroalimentación', icon: ThumbsUp, guard: 'admin' },
   { to: '/escalamientos', label: 'Derivaciones', icon: Inbox, guard: 'staff' },
   { to: '/users', label: 'Usuarios', icon: Users, guard: 'admin' },
@@ -58,14 +61,16 @@ export function Sidebar() {
 
   const can = (guard: RouteGuard | undefined): boolean => {
     if (!guard) return true
-    if (guard === 'member') return caps.hasMembership || caps.isPlatformAdmin
-    if (guard === 'staff') return caps.isStaff || caps.isPlatformAdmin
-    if (guard === 'admin') return caps.isAdmin || caps.isPlatformAdmin
+    if (guard === 'member') return caps.hasMembership
+    if (guard === 'staff') return caps.isStaff
+    if (guard === 'admin') return caps.isAdmin
     if (guard === 'platform') return caps.isPlatformAdmin
     return true
   }
 
-  const visibleItems = NAV_ITEMS.filter((item) => can(item.guard))
+  const visibleItems = caps.isPlatformAdmin
+    ? NAV_ITEMS.filter((item) => SUPERADMIN_NAV_PATHS.has(item.to))
+    : NAV_ITEMS.filter((item) => can(item.guard))
 
   return (
     <aside

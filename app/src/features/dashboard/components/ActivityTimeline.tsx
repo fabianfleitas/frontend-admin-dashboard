@@ -1,6 +1,7 @@
 /**
  * Timeline de actividad reciente basado en los últimos registros de auditoría.
- * Se deshabilita la consulta si el usuario no es staff ni platform admin.
+ * Solo se muestra a quien puede ver auditoría (ADMIN institucional o admin de
+ * plataforma); para el resto no se renderiza ni consulta la auditoría.
  */
 import { History } from 'lucide-react'
 import { Card } from '@/components/common/Card'
@@ -27,10 +28,11 @@ function scoreTone(value: number | null): string {
 
 /** Lista los 8 registros de auditoría más recientes si el perfil tiene acceso. */
 export function ActivityTimeline() {
-  const { isStaff, isPlatformAdmin } = useAuthCapabilities()
-  const canViewAudit = isStaff || isPlatformAdmin
-  const auditQuery = useAudit({ limit: 8, enabled: canViewAudit })
-  const items = canViewAudit ? (auditQuery.data?.items ?? []) : []
+  const { canViewAuditAndAnalytics } = useAuthCapabilities()
+  const auditQuery = useAudit({ limit: 8, enabled: canViewAuditAndAnalytics })
+  const items = canViewAuditAndAnalytics ? (auditQuery.data?.items ?? []) : []
+
+  if (!canViewAuditAndAnalytics) return null
 
   return (
     <Card className="space-y-4">
@@ -38,13 +40,7 @@ export function ActivityTimeline() {
         Actividad reciente
       </h2>
 
-      {!canViewAudit ? (
-        <EmptyState
-          icon={<History size={18} />}
-          title="No hay actividad disponible para tu perfil."
-          description="El acceso a la auditoría requiere membresía de personal institucional (Administrador o Secretaría)."
-        />
-      ) : auditQuery.isLoading ? (
+      {auditQuery.isLoading ? (
         <div className="space-y-3">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="space-y-1.5 border-l-2 border-border pl-3">

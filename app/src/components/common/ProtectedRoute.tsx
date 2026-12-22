@@ -14,16 +14,17 @@ interface ProtectedRouteProps {
   guard?: RouteGuard
 }
 
-// El admin de plataforma pasa cualquier guard institucional.
+// El admin de plataforma pasa solo los guards de su vista (Panel y Plataforma).
 function evaluateGuard(
   guard: RouteGuard,
   caps: { hasMembership: boolean; isStaff: boolean; isAdmin: boolean; isPlatformAdmin: boolean },
 ): boolean {
   if (guard === 'authenticated') return true
-  if (guard === 'member') return caps.hasMembership || caps.isPlatformAdmin
-  if (guard === 'staff') return caps.isStaff || caps.isPlatformAdmin
-  if (guard === 'admin') return caps.isAdmin || caps.isPlatformAdmin
   if (guard === 'platform') return caps.isPlatformAdmin
+  if (caps.isPlatformAdmin) return guard === 'member'
+  if (guard === 'member') return caps.hasMembership
+  if (guard === 'staff') return caps.isStaff
+  if (guard === 'admin') return caps.isAdmin
   return true
 }
 
@@ -74,6 +75,12 @@ export function ProtectedRoute({ children, guard = 'authenticated' }: ProtectedR
   // plataforma no puede acceder a módulos administrativos.
   if (!hasMembership && !isPlatformAdmin) {
     return <Navigate to="/sin-membresia" replace state={{ from: location.pathname }} />
+  }
+
+  // El admin de plataforma tiene su propia vista (Panel mínimo + Plataforma):
+  // cualquier módulo institucional escrito por URL lo devuelve al Panel.
+  if (isPlatformAdmin && guard !== 'member' && guard !== 'platform') {
+    return <Navigate to="/dashboard" replace />
   }
 
   if (!evaluateGuard(guard, capabilities)) {

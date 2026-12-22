@@ -1,6 +1,8 @@
 /** Tests de los helpers de permisos basados en `tipo_miembro`/`is_platform_admin`. */
 import { describe, expect, it } from 'vitest'
 import {
+  canViewAuditAndAnalytics,
+  canViewDashboardMetrics,
   hasInstitutionMembership,
   isInstitutionAdmin,
   isPlatformAdmin,
@@ -74,6 +76,61 @@ describe('isPlatformAdmin', () => {
     expect(isPlatformAdmin(makeUser({ is_platform_admin: false }))).toBe(false)
     expect(isPlatformAdmin(makeUser())).toBe(false)
     expect(isPlatformAdmin(null)).toBe(false)
+  })
+})
+
+describe('canViewDashboardMetrics', () => {
+  it('false para SECRETARIA', () => {
+    expect(canViewDashboardMetrics(makeUser({ tipo_miembro: 'SECRETARIA' }))).toBe(false)
+  })
+
+  it('true para ADMIN y ESTUDIANTE', () => {
+    expect(canViewDashboardMetrics(makeUser({ tipo_miembro: 'ADMIN' }))).toBe(true)
+    expect(canViewDashboardMetrics(makeUser({ tipo_miembro: 'ESTUDIANTE' }))).toBe(true)
+  })
+
+  it('false para el admin de plataforma (usa la consola /platform)', () => {
+    expect(
+      canViewDashboardMetrics(makeUser({ tipo_miembro: 'SECRETARIA', is_platform_admin: true })),
+    ).toBe(false)
+    expect(canViewDashboardMetrics(makeUser({ is_platform_admin: true }))).toBe(false)
+    expect(
+      canViewDashboardMetrics(makeUser({ tipo_miembro: 'ADMIN', is_platform_admin: true })),
+    ).toBe(false)
+  })
+
+  it('true sin perfil', () => {
+    expect(canViewDashboardMetrics(makeUser())).toBe(true)
+    expect(canViewDashboardMetrics(null)).toBe(true)
+  })
+})
+
+describe('canViewAuditAndAnalytics', () => {
+  it('false para SECRETARIA', () => {
+    expect(canViewAuditAndAnalytics(makeUser({ tipo_miembro: 'SECRETARIA' }))).toBe(false)
+  })
+
+  it('false para ESTUDIANTE o sin membresía', () => {
+    expect(canViewAuditAndAnalytics(makeUser({ tipo_miembro: 'ESTUDIANTE' }))).toBe(false)
+    expect(canViewAuditAndAnalytics(makeUser())).toBe(false)
+  })
+
+  it('true para ADMIN institucional', () => {
+    expect(canViewAuditAndAnalytics(makeUser({ tipo_miembro: 'ADMIN' }))).toBe(true)
+  })
+
+  it('false para el admin de plataforma (incluso con membresía institucional)', () => {
+    expect(
+      canViewAuditAndAnalytics(makeUser({ tipo_miembro: 'SECRETARIA', is_platform_admin: true })),
+    ).toBe(false)
+    expect(canViewAuditAndAnalytics(makeUser({ is_platform_admin: true }))).toBe(false)
+    expect(
+      canViewAuditAndAnalytics(makeUser({ tipo_miembro: 'ADMIN', is_platform_admin: true })),
+    ).toBe(false)
+  })
+
+  it('false con perfil nulo', () => {
+    expect(canViewAuditAndAnalytics(null)).toBe(false)
   })
 })
 

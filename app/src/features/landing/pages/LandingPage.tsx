@@ -10,6 +10,7 @@ import { AccesoSection } from '../components/AccesoSection'
 import { FaqSection } from '../components/FaqSection'
 import { CTASection } from '../components/CTASection'
 import { LandingFooter } from '../components/LandingFooter'
+import '../landing.css'
 import { useSession } from '@/features/auth/hooks/useSession'
 import { useValidSession } from '@/features/auth/hooks/useValidSession'
 import { Navigate } from 'react-router-dom'
@@ -28,7 +29,7 @@ export function LandingPage() {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <div className="flex min-h-screen flex-col bg-surface-canvas">
+        <div className="landing flex min-h-screen flex-col bg-surface-canvas">
           <LandingNav />
           <main className="flex-1">
             <HeroSection />

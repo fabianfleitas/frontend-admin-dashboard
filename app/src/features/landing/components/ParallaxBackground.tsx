@@ -1,4 +1,4 @@
-// Fondo decorativo con desplazamiento parallax ligado al scroll del contenedor objetivo.
+// Fondo decorativo del hero: rejilla, brillos de marca y puntos, con desplazamiento parallax ligado al scroll.
 import type { RefObject } from 'react'
 import { useReducedMotion, useScroll, useTransform } from 'motion/react'
 import * as m from 'motion/react-m'
@@ -23,19 +23,27 @@ export function ParallaxBackground({ targetRef }: ParallaxBackgroundProps) {
       className="pointer-events-none absolute -inset-y-[18%] inset-x-0 overflow-hidden"
       style={{ y: shouldReduceMotion ? 0 : y }}
     >
+      {/* Rejilla que se desvanece hacia abajo */}
+      <div className="landing-grid landing-fade-mask absolute inset-0" />
+
+      {/* Brillos de marca y acento */}
+      <div className="landing-aurora landing-glow-brand absolute top-[2%] left-[6%] h-[28rem] w-[28rem] rounded-full" />
+      <div
+        className="landing-aurora landing-glow-accent absolute top-[16%] right-[6%] h-[24rem] w-[24rem] rounded-full"
+        style={{ animationDelay: '-9s' }}
+      />
+
+      {/* Puntos */}
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: 'radial-gradient(circle, #d3ebff 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-          maskImage:
-            'radial-gradient(ellipse 70% 60% at 50% 40%, transparent 35%, black 100%)',
+          backgroundImage: 'radial-gradient(circle, #9ac8f4 1.2px, transparent 1.2px)',
+          backgroundSize: '26px 26px',
+          maskImage: 'radial-gradient(ellipse 60% 45% at 50% 22%, black 10%, transparent 75%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 70% 60% at 50% 40%, transparent 35%, black 100%)',
+            'radial-gradient(ellipse 60% 45% at 50% 22%, black 10%, transparent 75%)',
         }}
       />
-      <div className="absolute -left-[12%] top-[6%] h-[26rem] w-[26rem] rounded-full bg-signal-500/5 blur-3xl" />
-      <div className="absolute -right-[10%] bottom-[8%] h-[22rem] w-[22rem] rounded-full bg-signal-600/5 blur-3xl" />
     </m.div>
   )
 }

@@ -47,7 +47,7 @@ export function UsersPage() {
         </Button>
         <p className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
           <Lock size={12} aria-hidden />
-          Gestión de usuarios (crear/editar) — pendiente backend (Nivel 2).
+          Gestión de usuarios
         </p>
       </div>
 

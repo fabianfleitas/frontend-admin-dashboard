@@ -1,7 +1,11 @@
-// Sección de preguntas frecuentes con acordeón de un solo elemento abierto.
+// Sección de preguntas frecuentes con acordeón de un solo elemento abierto y animación de apertura.
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { AnimatePresence } from 'motion/react'
+import { ChevronDown, CircleHelp } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { SectionHeading } from './SectionHeading'
 import { Reveal } from './Reveal'
+import * as m from 'motion/react-m'
 
 interface QA {
   q: string
@@ -27,7 +31,7 @@ const FAQS: QA[] = [
   },
   {
     q: '¿Cuánto cuesta y cómo se contrata?',
-    a: 'La suscripción anual depende del límite de usuarios. La propuesta final se acuerda con la institución.',
+    a: 'La suscripción mensual depende del límite de usuarios. La propuesta final se acuerda con la institución.',
   },
 ]
 
@@ -36,45 +40,76 @@ export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="border-b border-line-subtle bg-surface-raised">
-      <div className="mx-auto max-w-3xl px-6 py-20">
-        <Reveal className="text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-text-primary">
-            Preguntas frecuentes
-          </h2>
-          <p className="mt-3 text-center text-text-secondary">
-            Lo principal que conviene saber antes de solicitar acceso.
-          </p>
-        </Reveal>
+    <section id="faq" className="border-b border-line-subtle bg-surface-canvas">
+      <div className="mx-auto max-w-3xl px-6 py-20 md:py-24">
+        <SectionHeading
+          align="center"
+          eyebrow="FAQ"
+          icon={CircleHelp}
+          title="Preguntas frecuentes"
+          description="Lo principal que conviene saber antes de solicitar acceso."
+        />
 
-        <dl className="mt-10 divide-y divide-line-subtle rounded-xl border border-line-subtle bg-surface-canvas">
-          {FAQS.map((item, i) => {
-            const isOpen = open === i
-            return (
-              <div key={item.q}>
-                <dt>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="text-sm font-medium text-text-primary">{item.q}</span>
-                    <ChevronDown
-                      size={18}
-                      className={
-                        'shrink-0 text-text-tertiary transition-transform ' +
-                        (isOpen ? 'rotate-180' : '')
-                      }
-                      aria-hidden
-                    />
-                  </button>
-                </dt>
-                {isOpen && <dd className="px-6 pb-4 text-sm text-text-secondary">{item.a}</dd>}
-              </div>
-            )
-          })}
-        </dl>
+        <Reveal className="mt-10">
+          <dl className="landing-card landing-card--static divide-y divide-line-subtle overflow-hidden">
+            {FAQS.map((item, i) => {
+              const isOpen = open === i
+              const panelId = `faq-panel-${i}`
+              return (
+                <div key={item.q}>
+                  <dt>
+                    <button
+                      type="button"
+                      onClick={() => setOpen(isOpen ? null : i)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className={cn(
+                        'group flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors duration-200 hover:bg-surface-canvas',
+                        isOpen && 'bg-surface-canvas',
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          'text-sm leading-relaxed font-medium sm:text-base',
+                          isOpen ? 'text-brand-primary' : 'text-text-primary',
+                        )}
+                      >
+                        {item.q}
+                      </span>
+                      <span
+                        className={cn(
+                          'flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-[rotate,background-color,color] duration-300',
+                          isOpen
+                            ? 'rotate-180 bg-brand-primary text-white'
+                            : 'bg-surface-sunken text-text-secondary group-hover:bg-brand-subtle group-hover:text-brand-primary',
+                        )}
+                        aria-hidden
+                      >
+                        <ChevronDown size={16} />
+                      </span>
+                    </button>
+                  </dt>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <m.dd
+                        id={panelId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-6 pb-5 text-sm leading-relaxed text-text-secondary sm:text-base">
+                          {item.a}
+                        </p>
+                      </m.dd>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )
+            })}
+          </dl>
+        </Reveal>
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { usePlatformInstitutions } from '../hooks/usePlatformInstitutions'
 import { useInstitutionMembers } from '../hooks/useInstitutionMembers'
 import { useAddMember } from '../hooks/useAddMember'
@@ -25,12 +26,29 @@ import { exportCsv } from '@/lib/download'
 
 type Tab = 'institutions' | 'metrics' | 'audit' | 'users' | 'plans' | 'subscriptions' | 'pagos' | 'comprobantes'
 
+const TAB_KEYS: Tab[] = [
+  'institutions',
+  'metrics',
+  'audit',
+  'users',
+  'plans',
+  'subscriptions',
+  'pagos',
+  'comprobantes',
+]
+
 /**
  * Consola de superadmin (guard `isPlatformAdmin`): pestañas de instituciones y miembros,
  * métricas globales, auditoría, usuarios, planes, suscripciones, pagos y comprobantes.
  */
 export function PlatformPage() {
-  const [tab, setTab] = useState<Tab>('institutions')
+  // La pestaña activa vive en `?tab=...` para permitir accesos directos desde el Panel.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tabParam = searchParams.get('tab') as Tab | null
+  const tab: Tab = tabParam && TAB_KEYS.includes(tabParam) ? tabParam : 'institutions'
+  const setTab = (next: Tab) => {
+    setSearchParams(next === 'institutions' ? {} : { tab: next }, { replace: true })
+  }
   // Institución seleccionada para gestionar sus miembros en la pestaña de instituciones.
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [newExt, setNewExt] = useState('')

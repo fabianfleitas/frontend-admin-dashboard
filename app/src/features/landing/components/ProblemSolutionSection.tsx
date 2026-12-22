@@ -1,5 +1,8 @@
-// Sección problema/solución en dos columnas con detalle desplegable.
-import { Reveal, RevealGroup, RevealItem } from './Reveal'
+// Sección problema/solución en dos columnas con íconos y detalle desplegable.
+import { Check, MessagesSquare, X } from 'lucide-react'
+import { Disclosure } from './Disclosure'
+import { SectionHeading } from './SectionHeading'
+import { RevealGroup, RevealItem } from './Reveal'
 
 const PROBLEMS: string[] = [
   'Consultas repetidas todos los días sobre los mismos trámites.',
@@ -31,68 +34,83 @@ const SOLUTION_DETAIL: string[] = [
 export function ProblemSolutionSection() {
   return (
     <section className="border-b border-line-subtle bg-surface-canvas">
-      <div className="mx-auto max-w-6xl px-6 py-20">
-        <Reveal>
-          <h2 className="text-center text-3xl font-semibold tracking-tight text-text-primary">
-            Menos consultas repetidas, más tiempo para lo que sí requiere una persona
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-text-secondary">
-            Voxia se ocupa de lo que ya está documentado y deja el resto en manos del equipo.
-          </p>
-        </Reveal>
+      <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+        <SectionHeading
+          align="center"
+          eyebrow="El problema y la respuesta"
+          icon={MessagesSquare}
+          title="Menos consultas repetidas, más tiempo para lo que sí requiere una persona"
+          description="Voxia se ocupa de lo que ya está documentado y deja el resto en manos del equipo."
+        />
 
         <RevealGroup className="mt-12 grid gap-6 md:grid-cols-2" stagger={0.12}>
-          <RevealItem className="rounded-xl border border-line-subtle bg-surface-raised p-8">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-state-danger">
-              El problema
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {PROBLEMS.map((p) => (
-                <li key={p} className="flex gap-3 text-sm text-text-secondary">
-                  <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-state-danger"
-                    aria-hidden
-                  />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <details className="mt-5 border-t border-line-subtle pt-4">
-              <summary className="cursor-pointer text-sm font-medium text-brand-primary">
-                Ver el detalle
-              </summary>
-              <ul className="mt-3 space-y-3 text-sm text-text-secondary">
-                {PROBLEM_DETAIL.map((p) => (
-                  <li key={p}>{p}</li>
+          <RevealItem>
+            <div className="landing-card h-full p-6 sm:p-8">
+              <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-state-danger uppercase">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-state-danger-subtle">
+                  <X size={14} aria-hidden />
+                </span>
+                El problema
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {PROBLEMS.map((p) => (
+                  <li key={p} className="flex gap-3 text-sm leading-relaxed text-text-secondary">
+                    <span
+                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-state-danger-subtle text-state-danger"
+                      aria-hidden
+                    >
+                      <X size={12} />
+                    </span>
+                    {p}
+                  </li>
                 ))}
               </ul>
-            </details>
+              <Disclosure
+                className="mt-6 border-t border-line-subtle pt-4"
+                summary="Ver el detalle"
+              >
+                <ul className="mt-3 space-y-3 text-sm leading-relaxed text-text-secondary">
+                  {PROBLEM_DETAIL.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </Disclosure>
+            </div>
           </RevealItem>
-          <RevealItem className="rounded-xl border border-accent-border bg-accent-subtle/40 p-8">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">
-              La respuesta
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {SOLUTIONS.map((s) => (
-                <li key={s} className="flex gap-3 text-sm text-text-primary">
-                  <span
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                    aria-hidden
-                  />
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <details className="mt-5 border-t border-line-subtle pt-4">
-              <summary className="cursor-pointer text-sm font-medium text-brand-primary">
-                Ver el detalle
-              </summary>
-              <ul className="mt-3 space-y-3 text-sm text-text-secondary">
-                {SOLUTION_DETAIL.map((s) => (
-                  <li key={s}>{s}</li>
+
+          <RevealItem>
+            <div className="landing-card landing-card--accent h-full p-6 sm:p-8">
+              <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-accent uppercase">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-subtle">
+                  <Check size={14} aria-hidden />
+                </span>
+                La respuesta
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {SOLUTIONS.map((s) => (
+                  <li key={s} className="flex gap-3 text-sm leading-relaxed text-text-primary">
+                    <span
+                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-white"
+                      aria-hidden
+                    >
+                      <Check size={12} />
+                    </span>
+                    {s}
+                  </li>
                 ))}
               </ul>
-            </details>
+              <Disclosure
+                className="mt-6 border-t border-accent-border pt-4"
+                summary="Ver el detalle"
+                summaryClassName="text-accent"
+              >
+                <ul className="mt-3 space-y-3 text-sm leading-relaxed text-text-secondary">
+                  {SOLUTION_DETAIL.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </Disclosure>
+            </div>
           </RevealItem>
         </RevealGroup>
       </div>

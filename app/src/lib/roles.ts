@@ -28,6 +28,30 @@ export function isPlatformAdmin(user: Pick<UserOut, 'is_platform_admin'> | null 
   return Boolean(user?.is_platform_admin)
 }
 
+/**
+ * Puede ver las métricas agregadas del panel principal. Se ocultan a
+ * SECRETARIA (que solo opera documentos y conversaciones) y al admin de
+ * plataforma, que usa su propia consola (`/platform`).
+ */
+export function canViewDashboardMetrics(
+  user: Pick<UserOut, 'tipo_miembro' | 'is_platform_admin'> | null | undefined,
+): boolean {
+  if (isPlatformAdmin(user)) return false
+  return user?.tipo_miembro !== 'SECRETARIA'
+}
+
+/**
+ * Puede ver Analítica y Auditoría (pantallas y datos de auditoría del panel).
+ * Solo el ADMIN institucional; SECRETARIA no y el admin de plataforma tampoco
+ * (usa la pestaña Audit de `/platform`).
+ */
+export function canViewAuditAndAnalytics(
+  user: Pick<UserOut, 'tipo_miembro' | 'is_platform_admin'> | null | undefined,
+): boolean {
+  if (isPlatformAdmin(user)) return false
+  return isInstitutionAdmin(user)
+}
+
 /** Etiqueta legible del tipo de miembro para la UI; `null` indica ausencia de membresía. */
 export function memberTypeLabel(type: MemberType | null | undefined): string {
   switch (type) {

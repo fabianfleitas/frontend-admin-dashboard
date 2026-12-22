@@ -110,3 +110,4 @@ These were the cause of intermittent logouts when navigating between sections:
 - Server state: TanStack Query only; NEVER store API data in Zustand.
 - UI state (sidebar, theme, session): Zustand.
 - Code-splitting: las páginas son `lazy(() => import(...))` en `src/app/router.tsx`. Vendors separados en chunks por `vite.config.ts` (`manualChunks`: recharts, supabase, tanstack, router). No importar Recharts ni servicios pesados desde componentes compartidos fuera del feature que los usa.
+- **Landing aislado:** los estilos propios de la página pública viven en `app/src/features/landing/landing.css` y todo selector cuelga de `.landing` (clase en la raíz de `LandingPage`). Para cambiar el landing, no modificar tokens compartidos (`styles/voxia.css`, `index.css`) ni componentes de `components/common`.

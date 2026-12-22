@@ -1,14 +1,14 @@
 // Datos de planes y condiciones comerciales usados por la sección pública de planes.
-/** Tramo de suscripción anual según cantidad máxima de usuarios. */
+/** Plan de suscripción mensual según cantidad máxima de usuarios. */
 export interface Plan {
   id: string
   nombre: string
   maxUsuarios: number
-  precioAnual: number
+  precioMensual: number
   etiqueta?: string
 }
 
-/** Servicio adicional cotizado aparte del plan anual. */
+/** Servicio adicional cotizado aparte del plan mensual. */
 export interface Condicion {
   id: string
   concepto: string
@@ -21,19 +21,19 @@ export interface Condicion {
 /** Prefijo monetario guaraní. */
 export const MONEDA = 'Gs.'
 
-/** Tramo por cantidad de usuarios y precio anual de referencia (en guaraníes). */
+/** Planes por cantidad de usuarios y precio mensual de referencia (en guaraníes). */
 export const PLANES: Plan[] = [
   {
     id: 'p-500',
-    nombre: 'Hasta 500 usuarios',
+    nombre: 'Básico',
     maxUsuarios: 500,
-    precioAnual: 26000000,
+    precioMensual: 1542000,
     etiqueta: 'Plan de entrada',
   },
-  { id: 'p-1000', nombre: 'Hasta 1.000 usuarios', maxUsuarios: 1000, precioAnual: 27300000 },
-  { id: 'p-2500', nombre: 'Hasta 2.500 usuarios', maxUsuarios: 2500, precioAnual: 31000000 },
-  { id: 'p-5000', nombre: 'Hasta 5.000 usuarios', maxUsuarios: 5000, precioAnual: 37200000 },
-  { id: 'p-10000', nombre: 'Hasta 10.000 usuarios', maxUsuarios: 10000, precioAnual: 49500000 },
+  { id: 'p-1000', nombre: 'Estándar', maxUsuarios: 1000, precioMensual: 1667000 },
+  { id: 'p-2500', nombre: 'Profesional', maxUsuarios: 2500, precioMensual: 2000000 },
+  { id: 'p-5000', nombre: 'Institucional', maxUsuarios: 5000, precioMensual: 2500000 },
+  { id: 'p-10000', nombre: 'Enterprise', maxUsuarios: 10000, precioMensual: 3250000 },
 ]
 
 /** Condiciones comerciales adicionales: implementación, integración y consumo de IA. */

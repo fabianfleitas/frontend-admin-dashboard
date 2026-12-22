@@ -30,10 +30,8 @@ export function ContextPanel({ sources, lastAssistantMessage }: ContextPanelProp
         <div className="space-y-3 border-t px-4 py-3">
           <RetrievedDocumentsTable sources={sources} />
           <div className="space-y-1 rounded-md bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-            <p className="font-medium text-foreground">Prompt</p>
             <p>
-              El prompt completo no es retornado por el backend actualmente. Marcado como
-              pendiente (Nivel 2). Auditoría: {lastAssistantMessage?.audit_id ?? '—'}
+               Auditoría: {lastAssistantMessage?.audit_id ?? '—'}
             </p>
           </div>
         </div>
