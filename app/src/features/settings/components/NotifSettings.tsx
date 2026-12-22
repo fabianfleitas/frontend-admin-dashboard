@@ -12,6 +12,7 @@ import { EmptyState } from '@/components/feedback/EmptyState'
 import { StatusBadge } from '@/features/dashboard/components/StatusBadge'
 import { useSmtpConfig, useNotifications } from '../hooks/useSmtpConfig'
 import { useUpdateSmtpConfig, useSendTestNotification } from '../hooks/useUpdateSmtpConfig'
+import { getApiErrorMessage } from '@/lib/api-error'
 import { toast } from '@/stores/toast.store'
 
 /** Sección de configuración SMTP y notificaciones dentro de SettingsPage. */
@@ -64,7 +65,7 @@ export function NotifSettings() {
           setPassword('')
           toast.success('Configuración SMTP guardada.')
         },
-        onError: (e: any) => toast.error('No fue posible guardar la configuración SMTP.', e?.detail ?? undefined),
+        onError: (e: unknown) => toast.error('No fue posible guardar la configuración SMTP.', getApiErrorMessage(e)),
       },
     )
   }
@@ -74,17 +75,28 @@ export function NotifSettings() {
       { email: correo || 'admin@institucion.edu' },
       {
         onSuccess: (n) => {
+          if (n.estado === 'FAILED') {
+            // El backend guarda el motivo real del fallo SMTP en `error`.
+            toast.error('El correo de prueba falló.', n.error ?? 'Revisa la configuración SMTP.')
+            return
+          }
           toast.success('Correo de prueba enviado', n.estado === 'SENT' ? 'Notificación marcada como SENT.' : 'La notificación quedó como ' + n.estado + '.')
         },
-        onError: (e: any) => toast.error('No fue posible enviar el correo de prueba.', e?.detail ?? undefined),
+        onError: (e: unknown) => toast.error('No fue posible enviar el correo de prueba.', getApiErrorMessage(e)),
       },
     )
   }
 
+  // El backend guarda la config global (platform admin) o la institucional según el actor.
+  const smtpScope =
+    smtpQuery.data?.institucion_id === null
+      ? 'Configuración global (platform admin): se usa para instituciones sin SMTP propio.'
+      : 'GET/PUT /api/admin/smtp — envío de notificaciones por email.'
+
   return (
     <div className="space-y-4">
       <Card className="space-y-3">
-        <SectionTitle title="Correo / SMTP" description="GET/PUT /api/admin/smtp — envío de notificaciones por email." />
+        <SectionTitle title="Correo / SMTP" description={smtpScope} />
         {smtpQuery.isLoading ? (
           <Skeleton className="h-24 w-full" />
         ) : (

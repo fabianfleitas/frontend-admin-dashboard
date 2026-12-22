@@ -1,6 +1,6 @@
 /**
  * Bloque de métricas IA: tokens, guard, fallos LLM, retrieval,
- * consultas de voz/texto, latencias y tabla de tokens por modelo.
+ * consultas/latencia de texto y tabla de tokens por modelo.
  */
 import {
   ArrowDownToLine,
@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   MessageSquareText,
   Clock,
-  Timer,
 } from 'lucide-react'
 import { SectionTitle } from '@/components/common/SectionTitle'
 import { MetricCard } from './MetricCard'
@@ -90,21 +89,9 @@ export function MetricsIA({ metrics, loading = false }: { metrics: MetricsOut; l
           loading={loading}
         />
         <MetricCard
-          label="Consultas de voz"
-          value={formatNumber(metrics.total_voice_queries)}
-          icon={MessageSquareText}
-          loading={loading}
-        />
-        <MetricCard
           label="Consultas de texto"
           value={formatNumber(metrics.total_text_queries)}
           icon={MessageSquareText}
-          loading={loading}
-        />
-        <MetricCard
-          label="Latencia de voz"
-          value={formatLatency(metrics.avg_response_time_voice)}
-          icon={Timer}
           loading={loading}
         />
         <MetricCard

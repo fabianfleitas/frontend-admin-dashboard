@@ -68,27 +68,3 @@ export interface ChatFeedbackOut {
   audit_id: string
   created_at: string
 }
-
-export interface AudioInteractionOut {
-  id: number
-  mensaje_id: number
-  ruta_audio_original: string
-  ruta_audio_respuesta: string | null
-  transcripcion: string | null
-  transcription_model: string | null
-  duracion_segundos: number | null
-  formato_audio: string | null
-  tamano_bytes: number | null
-  fecha_creacion: string
-}
-
-export interface ChatVoiceOut {
-  response: string
-  sources: SourceOut[]
-  transcription: string
-  audio_interaction: AudioInteractionOut
-  audit_id: string
-  conversation_id: number
-  user_message: MessageOut
-  assistant_message: MessageOut
-}

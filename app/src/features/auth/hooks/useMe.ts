@@ -45,6 +45,8 @@ export function useMe() {
     hasMembership: hasInstitutionMembership(effective),
     isAdmin: isInstitutionAdmin(effective),
     isStaff: isStaffMember(effective),
+    suscripcionEstado: effective?.suscripcion_estado ?? null,
+    suscripcionVigente: Boolean(effective?.suscripcion_vigente),
     institucionId: effective?.institucion_id ?? null,
     fullName: effective?.full_name ?? null,
     institucionNombre: effective?.nombre_institucion ?? null,

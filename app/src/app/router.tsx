@@ -13,6 +13,7 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout'
 import { ProtectedRoute, type RouteGuard } from '@/components/common/ProtectedRoute'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { NoMembershipPage } from '@/features/auth/pages/NoMembershipPage'
+import { SubscriptionExpiredPage } from '@/features/billing/pages/SubscriptionExpiredPage'
 import { TermsPage } from '@/features/landing/pages/TermsPage'
 import { PrivacyPage } from '@/features/landing/pages/PrivacyPage'
 
@@ -131,6 +132,16 @@ export const router = createBrowserRouter([
     element: (
       <ProtectedRoute guard="authenticated">
         <NoMembershipPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    // Bloqueo del panel por suscripción institucional vencida (solo admin-dashboard;
+    // el módulo del estudiante no se ve afectado). El ADMIN puede pasar a /billing a renovar.
+    path: '/suscripcion-vencida',
+    element: (
+      <ProtectedRoute guard="authenticated">
+        <SubscriptionExpiredPage />
       </ProtectedRoute>
     ),
   },

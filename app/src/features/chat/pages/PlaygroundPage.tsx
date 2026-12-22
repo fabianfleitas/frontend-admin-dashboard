@@ -1,8 +1,7 @@
 /**
- * Playground del agente RAG (texto y voz opcional).
- * Mantiene el estado local de la conversación en curso; el envío de voz usa un
- * placeholder optimista `[Audio]`, el feedback se asocia al último mensaje del
- * asistente y "Regenerar" reemplaza esa respuesta in-place.
+ * Playground del agente RAG (solo texto).
+ * Mantiene el estado local de la conversación en curso; el feedback se asocia
+ * al último mensaje del asistente y "Regenerar" reemplaza esa respuesta in-place.
  */
 import { useState } from 'react'
 import { RefreshCw } from 'lucide-react'
@@ -13,15 +12,12 @@ import { ConversationPanel } from '../components/ConversationPanel'
 import { ContextPanel } from '../components/ContextPanel'
 import { MetricsCard } from '../components/MetricsCard'
 import { FeedbackButtons } from '../components/FeedbackButtons'
-import { AudioPlayer } from '../components/AudioPlayer'
 import { useChatQuery } from '../hooks/useChatQuery'
 import { useChatRegenerate } from '../hooks/useChatRegenerate'
 import { useCreateConversation } from '../hooks/useCreateConversation'
-import { useSendVoice } from '../hooks/useSendVoice'
-import { ApiError } from '@/lib/http'
 import { toast } from '@/stores/toast.store'
 import { isAssistantMessage } from '../types'
-import type { AudioInteractionOut, MessageOut, SourceOut } from '../types'
+import type { MessageOut, SourceOut } from '../types'
 
 export function PlaygroundPage() {
   const [conversationId, setConversationId] = useState<number | null>(null)
@@ -29,18 +25,16 @@ export function PlaygroundPage() {
   const [sources, setSources] = useState<SourceOut[]>([])
   const [input, setInput] = useState('')
   const [lastQuery, setLastQuery] = useState<string | null>(null)
-  const [audioInteraction, setAudioInteraction] = useState<AudioInteractionOut | null>(null)
 
   const createConversation = useCreateConversation()
   const chatQuery = useChatQuery()
   const regenerate = useChatRegenerate()
-  const voiceQuery = useSendVoice()
 
   const isLoading =
-    createConversation.isPending || chatQuery.isPending || voiceQuery.isPending || regenerate.isPending
+    createConversation.isPending || chatQuery.isPending || regenerate.isPending
   const lastAssistant = [...messages].reverse().find((m) => isAssistantMessage(m)) ?? null
 
-  // La conversación se crea perezosamente en el primer mensaje (texto o voz).
+  // La conversación se crea perezosamente en el primer mensaje.
   async function ensureConversation(): Promise<number | null> {
     if (conversationId !== null) return conversationId
     try {
@@ -78,7 +72,6 @@ export function PlaygroundPage() {
 
     setLastQuery(text)
     setInput('')
-    setAudioInteraction(null)
 
     // Mensaje optimista del usuario (se reemplaza por el persistido).
     const optimistic = optimisticUser(text)
@@ -111,46 +104,9 @@ export function PlaygroundPage() {
     }
   }
 
-  async function handleSendVoice(file: File) {
-    if (isLoading) return
-    setAudioInteraction(null)
-
-    // Placeholder optimista `[Audio]`; la respuesta trae el user_message con transcripción.
-    const optimistic = optimisticUser('[Audio]')
-    setMessages((prev) => [...prev, optimistic])
-
-    const convId = await ensureConversation()
-    if (convId === null) {
-      setMessages((prev) => prev.filter((m) => m !== optimistic))
-      return
-    }
-
-    try {
-      const result = await voiceQuery.mutateAsync({ conversationId: convId, file })
-      setMessages((prev) => {
-        const withoutOptimistic = prev.filter((m) => m !== optimistic)
-        return [...withoutOptimistic, result.user_message, result.assistant_message]
-      })
-      setSources(result.sources)
-      setAudioInteraction(result.audio_interaction)
-    } catch (err) {
-      setMessages((prev) => prev.filter((m) => m !== optimistic))
-      // 503 = STT/transcripción no disponible en el backend; mensaje específico.
-      if (err instanceof ApiError && err.status === 503) {
-        toast.error('No fue posible transcribir el audio. Intenta nuevamente.')
-      } else {
-        toast.error(
-          'No fue posible enviar el audio.',
-          err instanceof Error ? err.message : undefined,
-        )
-      }
-    }
-  }
-
   async function handleRegenerate() {
     if (!lastQuery || isLoading || conversationId === null) return
     setInput('')
-    setAudioInteraction(null)
     try {
       const result = await regenerate.mutateAsync(conversationId)
       // Reemplazo in-place de la última respuesta del asistente (S11)
@@ -173,13 +129,11 @@ export function PlaygroundPage() {
     setSources([])
     setInput('')
     setLastQuery(null)
-    setAudioInteraction(null)
   }
 
   function handleClear() {
     setMessages([])
     setSources([])
-    setAudioInteraction(null)
   }
 
   return (
@@ -209,7 +163,6 @@ export function PlaygroundPage() {
             input={input}
             onInputChange={setInput}
             onSend={handleSend}
-            onSendVoice={handleSendVoice}
             onNewConversation={handleNewConversation}
             onClear={handleClear}
             disabled={isLoading}
@@ -246,11 +199,6 @@ export function PlaygroundPage() {
                 </span>
               )}
             </div>
-            {audioInteraction?.ruta_audio_respuesta && (
-              <div className="pt-3">
-                <AudioPlayer audioInteractionId={audioInteraction.id} />
-              </div>
-            )}
           </Card>
 
           <MetricsCard message={lastAssistant} />

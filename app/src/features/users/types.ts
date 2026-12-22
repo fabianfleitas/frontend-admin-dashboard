@@ -16,6 +16,10 @@ export interface UserOut {
   tipo_miembro: MemberType | null
   is_platform_admin: boolean
   nombre_institucion: string | null | undefined
+  /** Estado de la suscripción de la institución (`ACTIVE`, `EXPIRED`, …) o `null` si no hay. */
+  suscripcion_estado?: string | null
+  /** `true` si la suscripción institucional está vigente; lo usa el bloqueo del dashboard. */
+  suscripcion_vigente?: boolean
   created_at: string
   updated_at: string
 }

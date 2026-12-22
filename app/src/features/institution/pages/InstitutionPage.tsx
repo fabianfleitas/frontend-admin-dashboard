@@ -4,12 +4,12 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Pencil, X } from 'lucide-react'
-import { PagePlaceholder } from '@/components/common/PagePlaceholder'
 import { useMe } from '@/features/auth/hooks/useMe'
 import { useUpdateMe } from '@/features/auth/hooks/useUpdateMe'
 import { Card } from '@/components/common/Card'
 import { SectionTitle } from '@/components/common/SectionTitle'
 import { Button } from '@/components/common/Button'
+import { InstitutionSettingsCard } from '../components/InstitutionSettingsCard'
 
 const profileSchema = z
   .object({
@@ -118,7 +118,7 @@ export function InstitutionPage() {
         </div>
       </Card>
 
-      <PagePlaceholder title="Configuración institucional" description="Edición avanzada pendiente en backend (Nivel 2)." />
+      <InstitutionSettingsCard />
     </div>
   )
 }

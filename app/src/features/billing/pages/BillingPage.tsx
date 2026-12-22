@@ -1,4 +1,7 @@
 import { useState, useEffect } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from 'react-router-dom'
+import { useMe } from '@/features/auth/hooks/useMe'
 import { usePlan, useSubscription } from '../hooks/usePlan'
 import { usePlans } from '../hooks/usePlans'
 import { usePagos } from '../hooks/usePagos'
@@ -23,7 +26,7 @@ import { toast } from '@/stores/toast.store'
 import { isNotFound } from '@/lib/http'
 import { formatDate, formatMoney, formatNumber } from '@/lib/utils'
 import { formatEstadoSuscripcion, formatIntervalo, formatStripeStatus } from '../lib/labels'
-import { CreditCard, Trash2, RefreshCcw, ExternalLink, Zap, Repeat, Download } from 'lucide-react'
+import { CreditCard, Trash2, RefreshCcw, ExternalLink, Zap, Repeat, Download, CheckCircle2, Loader2 } from 'lucide-react'
 import { exportCsv } from '@/lib/download'
 
 /**
@@ -46,18 +49,65 @@ export function BillingPage() {
   const stripeSub = useStripeSubscription()
   const stripeHistory = useSubscriptionHistory({ limit: 20, offset: historyOffset })
 
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const { suscripcionVigente } = useMe()
+  // Estado del retorno desde Stripe Checkout: confirmando (webhook en camino) → active.
+  const [paymentState, setPaymentState] = useState<'idle' | 'confirming' | 'active'>('idle')
+
+  const invalidateBillingQueries = () => {
+    void queryClient.invalidateQueries({ queryKey: ['me'] })
+    void queryClient.invalidateQueries({ queryKey: ['subscription'] })
+    void queryClient.invalidateQueries({ queryKey: ['plan'] })
+    void queryClient.invalidateQueries({ queryKey: ['billing'] })
+    void queryClient.invalidateQueries({ queryKey: ['pagos'] })
+    void queryClient.invalidateQueries({ queryKey: ['comprobantes'] })
+  }
+
   // Feedback tras la redirección de vuelta desde Stripe (?stripe=success|cancelled); se limpia el query.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const stripeStatus = params.get('stripe')
     if (stripeStatus === 'success') {
-      toast.success('Pago completado', 'Tu suscripción ha sido activada.')
+      // El webhook de Stripe puede tardar unos segundos: se invalida ['me'] y se hace polling
+      // hasta que `suscripcion_vigente` sea true (si no, el bloqueo seguiría visible).
+      invalidateBillingQueries()
+      setPaymentState('confirming')
       window.history.replaceState({}, document.title, window.location.pathname)
     } else if (stripeStatus === 'cancelled') {
       toast.info('Pago cancelado', 'No se realizó ningún cargo.')
       window.history.replaceState({}, document.title, window.location.pathname)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Polling mientras se confirma la activación (máx. 30 s).
+  useEffect(() => {
+    if (paymentState !== 'confirming') return
+    const interval = setInterval(() => {
+      invalidateBillingQueries()
+    }, 2500)
+    const timeout = setTimeout(() => {
+      clearInterval(interval)
+      setPaymentState((prev) => (prev === 'confirming' ? 'idle' : prev))
+      toast.info('Pago recibido', 'La activación puede demorar unos instantes. Actualizá la página en unos segundos.')
+    }, 30000)
+    return () => {
+      clearInterval(interval)
+      clearTimeout(timeout)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paymentState])
+
+  // En cuanto el backend informa la suscripción vigente, se muestra la confirmación.
+  useEffect(() => {
+    if (paymentState === 'confirming' && suscripcionVigente) {
+      setPaymentState('active')
+      invalidateBillingQueries()
+      toast.success('Pago completado', 'Tu suscripción está activa.')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paymentState, suscripcionVigente])
 
   const checkout = useCheckoutSession()
   const portal = usePortalSession()
@@ -144,6 +194,35 @@ export function BillingPage() {
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">Facturación</h1>
         <p className="mt-1 text-sm text-muted-foreground">Suscripción, pagos y comprobantes de la institución.</p>
       </div>
+
+      {paymentState === 'confirming' && (
+        <div className="flex items-start gap-3 rounded-lg border bg-surface p-4" role="status">
+          <Loader2 className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-primary" aria-hidden />
+          <div>
+            <div className="text-sm font-medium text-foreground">Pago recibido · confirmando activación</div>
+            <div className="mt-1 text-sm text-muted-foreground">
+              Stripe está procesando la confirmación de tu suscripción. Esta pantalla se actualizará automáticamente.
+            </div>
+          </div>
+        </div>
+      )}
+
+      {paymentState === 'active' && suscripcionVigente && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-success/40 bg-success-subtle p-4" role="status">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden />
+            <div>
+              <div className="text-sm font-medium text-foreground">¡Suscripción activa!</div>
+              <div className="mt-1 text-sm text-muted-foreground">
+                El acceso al panel administrativo quedó restablecido.
+              </div>
+            </div>
+          </div>
+          <Button onClick={() => navigate('/dashboard')} className="gap-2">
+            Ir al panel
+          </Button>
+        </div>
+      )}
 
       {error ? (
         <ErrorState message="No fue posible cargar la información de billing." onRetry={() => { void planQuery.refetch(); void subQuery.refetch() }} />
